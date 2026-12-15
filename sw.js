@@ -4,8 +4,8 @@ const CORE_ASSETS = [
   './index.html',
   './manifest.json',
   './testi_gilda_monster_hunter.xml',
-  './00_auriel.jpg',
-  './00_Poogie.png'
+  './mostri/00_auriel.png',
+  './mostri/00_Poogie.png'
 ];
 
 self.addEventListener('install', (event) => {
