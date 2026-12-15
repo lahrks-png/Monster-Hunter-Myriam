@@ -1,0 +1,1025 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<commissione_gilda>
+  <!-- =====================================================================
+       CONFIGURAZIONE GENERALE DELL'APP
+       ===================================================================== -->
+  <configurazione>
+    <titolo_app>Bacheca della Commissione</titolo_app>
+    <sottotitolo_villaggio>Avamposto di Astera • Riserva Ecologica</sottotitolo_villaggio>
+    <nome_cacciatrice_default>Cacciatrice</nome_cacciatrice_default>
+    <valuta_nome>Zenny</valuta_nome>
+    <valuta_simbolo>z</valuta_simbolo>
+    <xp_nome>Punti Ricerca</xp_nome>
+    <xp_simbolo>PR</xp_simbolo>
+    <timbro_completamento>QUEST CLEAR!</timbro_completamento>
+  </configurazione>
+
+  <!-- =====================================================================
+       COMPAGNO FELYNE (PALICO)
+       ===================================================================== -->
+  <compagno_felyne>
+    <nome>Auriel</nome>
+	<frasi_incoraggiamento>
+      <frase>Miao-gnifico lavoro, Cacciatrice! La bacheca brilla oggi!</frase>
+      <frase>Non partire mai a stomaco vuoto: passa in Mensa prima di una taglia, miao!</frase>
+      <frase>Ho affilato gli artigli e lucidato il tuo diario di caccia, nya!</frase>
+      <frase>Un vero cacciatore sa quando colpire... e quando schiacciare un pisolino al sole!</frase>
+      <frase>Ogni piccola impresa avvicina al Grado Maestro, continua così, miao!</frase>
+      <frase>Oggi è un gran giorno per cacciare... Ma prima dobbiamo uscire dal letto!</frase>
+      <frase>Dobbiamo affrontare il mostro più temibile, la Miail!</frase>
+      <frase>Oggi farò il cosplay del team rocket. Miao, proprio così!</frase>
+      <frase>Se tu sei la segretaria e io il tuo assistente, qual'è il mio titolo?</frase>
+      <frase>Ogni cacciatore sa che idratarsi è importante!</frase>
+      <frase>Due principesse come noi non dovrebbero sporcarsi le mani combattendo, i mostri dovrebbero arrendersi al nostro passaggio!</frase>
+      <frase>Fate spazio alla regina della caccia, all'imperatrice dei Fatalis... sua maestà, Myriam!</frase>
+      <frase>Oggi mi prendo una pausa. A domani!</frase>
+      <frase>Quando arriverai al Grado di Miaestra Cacciatrice avrò un aumento? o almeno uno stipendio?</frase>
+      <frase>Ho visto il tuo feed Instagram... eheheheh</frase>
+      <frase>Oggi vado io a caccia, tu rimani qui a riposare!</frase>
+      <frase>Ieri sono andata in palestra, oggi mi fa male tutto!</frase>
+      <frase>Non possiamo rimanere a casa oggi? Non mi va!</frase>
+      <frase>Ho ben più di 50 frasi da dire, le scoprirai tutte?</frase>
+      <frase>Sai che non sono un gatto, vero? Sono un felyne!</frase>
+      <frase>Oggi è il santo patrono dei gatti. Niente lavoro!</frase>
+      <frase>Penso che dovremmo migliorare la nostra armatura, oggi shopping!</frase>
+      <frase>Ho ingaggiato una gatta delle pulizie per miagliorare la cache dell'app</frase>
+      <frase>Quale credi sia il modo miao-gliore per cucinare un dodogama? Secondo me al forno!</frase>
+      <frase>Ieri ho bevuto un po troppo e mi sono persa un Velkhana, mi aiuti a ritrovarlo?</frase>
+      <frase>Chissà quanti mostri affronteremo insieme, non finirammo mai!</frase>
+      <frase>Un'altra quest anche oggi!? Ma è solo ieri che ne abbiamo completata una!</frase>
+      <frase>Già di ritorno? Ti sono mancata eh?</frase>
+      <frase>Oggi hai fatto un gran lavoro, festeggiamo con una pizza!</frase>
+      <frase>Miao miao miao!</frase>
+      <frase>Oggi sarò io la cacciatrice e tu la mia assistente!</frase>
+      <frase>All'avventura, cosa ci aspetterà oggi?</frase>
+      <frase>Guarda quegli altri sciocchi, non sanno che sono davanti ad un cacciatrice miaognifica!</frase>
+      <frase>Una volta sono uscita fouori durante una tempesta. E' stata un'esperienza scioccante!</frase>
+      <frase>Ho commissionato un quadro per festeggiare i tuoi risultati, arriva il 31 febbriaio!</frase>
+      <frase>Ottimo lavoro, continuiamo cosi!</frase>
+      <frase>Oggi rimango a riposare, ci vediamo domani!</frase>
+      <frase>Prima di uscire che ne dici di sistemare tutte le quest completate in ordine alfabetico?</frase>
+      <frase>Al contrario di quello che si può pensare io e il Kirin non siamo imparentati!</frase>
+      <frase>Lo sai che so suonare i bonghi? La prossima volta incanterò i mostri a suon di musica!</frase>
+      <frase>Ho deciso che oggi declamerò le mie poesie: Miao miao, miao miao miao, miao miao, miao. Miao-gnifica!</frase>
+      <frase>Se domani ti svegliassi come mostro, quale saresti?</frase>
+      <frase>Ho deciso che anche io ho bisogno di un titolo, da ora in poi sarò Auriel, la polpetta fumante!</frase>
+      <frase>Ehehehehehe oggi Auriel non c'è, ci sono io...... Aurièl</frase>
+      <frase>A Roma ci sono i mostri o solo motorini?</frase>
+      <frase>Il compito della bacheca di oggi è troppo facile, ci metteremo un attimo!</frase>
+      <frase>Armi affilate e armatura lucidata, siamo pronti!</frase>
+      <frase>Abbiamo fatto tanto oggi, meritiamo un bel riposo</frase>
+      <frase>Un Odogaron e un Tigrex entrano in un caffè... Splash!</frase>
+      <frase>Pensi che dovrei tingermi il pelo? Ho voglia di cambiamento</frase>
+    </frasi_incoraggiamento>
+  </compagno_felyne>
+
+  <!-- =====================================================================
+       LIVELLI E GRADI CACCIATORE (GC 1 - 12 | PR 0 - 999)
+       ===================================================================== -->
+  <gradi_cacciatore>
+    <grado livello="1" pr_richiesti="0" rango="Basso Grado">
+      <titolo>Recluta della Quinta Flotta</titolo>
+    </grado>
+    <grado livello="2" pr_richiesti="90" rango="Basso Grado">
+      <titolo>Cacciatrice di Basso Grado</titolo>
+    </grado>
+    <grado livello="3" pr_richiesti="180" rango="Basso Grado">
+      <titolo>Esploratrice della Foresta Antica</titolo>
+    </grado>
+    <grado livello="4" pr_richiesti="270" rango="Basso Grado">
+      <titolo>Veterana delle Guglie</titolo>
+    </grado>
+    <grado livello="5" pr_richiesti="360" rango="Alto Grado">
+      <titolo>Cacciatrice d'Élite</titolo>
+    </grado>
+    <grado livello="6" pr_richiesti="450" rango="Alto Grado">
+      <titolo>Flagello dei Wyvern</titolo>
+    </grado>
+    <grado livello="7" pr_richiesti="540" rango="Alto Grado">
+      <titolo>Sentinella del Nuovo Mondo</titolo>
+    </grado>
+    <grado livello="8" pr_richiesti="630" rango="Alto Grado">
+      <titolo>Stella Zaffiro della Commissione</titolo>
+    </grado>
+    <grado livello="9" pr_richiesti="720" rango="Grado Maestro">
+      <titolo>Cacciatrice di Draghi Anziani</titolo>
+    </grado>
+    <grado livello="10" pr_richiesti="810" rango="Grado Maestro">
+      <titolo>Leggenda di Seliana</titolo>
+    </grado>
+    <grado livello="11" pr_richiesti="900" rango="Grado Maestro">
+      <titolo>Custode dell'Eredità Wyvernian</titolo>
+    </grado>
+    <grado livello="12" pr_richiesti="999" rango="Grado Maestro">
+      <titolo>Maestra Cacciatrice</titolo>
+    </grado>
+  </gradi_cacciatore>
+
+  <!-- =====================================================================
+       BIOMI DELLA RISERVA (8 HABITAT)
+       ===================================================================== -->
+  <biomi>
+    <bioma id="B01" icona="🏕️" tema="prateria">
+      <nome>Campo Base</nome>
+      <descrizione>La radura accogliente accanto all'avamposto di Astera.</descrizione>
+    </bioma>
+    <bioma id="B02" icona="🌿" tema="foresta">
+      <nome>Foresta Antica</nome>
+      <descrizione>Alberi colossali, liane e radure ombrose ricche di vita.</descrizione>
+    </bioma>
+    <bioma id="B03" icona="🏜️" tema="deserto">
+      <nome>Guglie Selvagge</nome>
+      <descrizione>Dune dorate, oasi termali e guglie rocciose.</descrizione>
+    </bioma>
+    <bioma id="B04" icona="🪸" tema="coralli">
+      <nome>Altopiani Corallini</nome>
+      <descrizione>Barriere coralline terrestri e lagune cristalline tra le nuvole.</descrizione>
+    </bioma>
+    <bioma id="B05" icona="🦴" tema="valle">
+      <nome>Valle Putrefatta</nome>
+      <descrizione>Caverne nebbiose illuminate da funghi bioluminescenti.</descrizione>
+    </bioma>
+    <bioma id="B06" icona="💎" tema="cristalli">
+      <nome>Landa dei Cristalli</nome>
+      <descrizione>Grotte vulcaniche e giacimenti di cristalli di bioenergia.</descrizione>
+    </bioma>
+    <bioma id="B07" icona="❄️" tema="neve">
+      <nome>Distese Brinose</nome>
+      <descrizione>Distese innevate e picchi ghiacciati attorno a Seliana.</descrizione>
+    </bioma>
+    <bioma id="B08" icona="🐉" tema="santuario">
+      <nome>Santuario Antico</nome>
+      <descrizione>Il santuario sacro riservato ai Draghi Anziani leggendari.</descrizione>
+    </bioma>
+  </biomi>
+
+  <!-- =====================================================================
+       MOSTRI DELLO ZOO (POOGIE DI PARTENZA + 64 ESEMPLARI .PNG)
+       ===================================================================== -->
+  <mostri_zoo>
+    <mostro id="M00" bioma="B01" grado_richiesto="0" costo="0">
+      <nome>Poogie (Mascotte)</nome>
+      <immagine>mostri/00_Poogie.png</immagine>
+      <cibo_preferito>Mela della Mensa</cibo_preferito>
+      <descrizione>Il maialino portafortuna della Quinta Flotta! Ti accoglie scodinzolando ogni volta che entri nella Riserva.</descrizione>
+    </mostro>
+    <mostro id="M01" bioma="B07" grado_richiesto="2" costo="110">
+      <nome>Banbaro</nome>
+      <immagine>mostri/01_Banbaro.png</immagine>
+      <cibo_preferito>Tronco Croccante</cibo_preferito>
+      <descrizione>Adora caricare la neve con le sue enormi corna e collezionare tronchi d&#x27;albero nel recinto.</descrizione>
+    </mostro>
+    <mostro id="M02" bioma="B04" grado_richiesto="9" costo="680">
+      <nome>Namielle</nome>
+      <immagine>mostri/02_Namielle.png</immagine>
+      <cibo_preferito>Medusa Bioluminescente</cibo_preferito>
+      <descrizione>Illumina l&#x27;intero altopiano di notte con i suoi colori neon e crea pozzanghere dove sguazzare.</descrizione>
+    </mostro>
+    <mostro id="M03" bioma="B07" grado_richiesto="10" costo="780">
+      <nome>Velkhana</nome>
+      <immagine>mostri/03_Velkhana.png</immagine>
+      <cibo_preferito>Cristallo di Brina</cibo_preferito>
+      <descrizione>Elegante e regale, scolpisce piccole statue di ghiaccio attorno alla sua piattaforma.</descrizione>
+    </mostro>
+    <mostro id="M04" bioma="B06" grado_richiesto="7" costo="480">
+      <nome>Bazelgeuse</nome>
+      <immagine>mostri/04_Bazelgeuse.png</immagine>
+      <cibo_preferito>Pigna Esplosiva</cibo_preferito>
+      <descrizione>Sorvola il recinto ronzando allegro e lascia cadere squame scoppiettanti come fuochi d&#x27;artificio.</descrizione>
+    </mostro>
+    <mostro id="M05" bioma="B08" grado_richiesto="11" costo="880">
+      <nome>Shara Ishvalda</nome>
+      <immagine>mostri/05_Shara Ishvalda.png</immagine>
+      <cibo_preferito>Sabbia Dorata</cibo_preferito>
+      <descrizione>Medita immobile con gli occhi socchiusi, facendo vibrare dolcemente le rocce attorno a sé.</descrizione>
+    </mostro>
+    <mostro id="M06" bioma="B08" grado_richiesto="10" costo="820">
+      <nome>Xeno&#x27;jiiva</nome>
+      <immagine>mostri/06_Xenojiva.png</immagine>
+      <cibo_preferito>Gemma di Bioenergia</cibo_preferito>
+      <descrizione>Risplende di una luce azzurra traslucida e osserva il mondo con curiosità appena nato.</descrizione>
+    </mostro>
+    <mostro id="M07" bioma="B06" grado_richiesto="9" costo="720">
+      <nome>Zorah Magdaros</nome>
+      <immagine>mostri/07_Zorah Magdaros.png</immagine>
+      <cibo_preferito>Magma Raffreddato</cibo_preferito>
+      <descrizione>Così grande e pacifico che il suo guscio sembra una piccola montagna calda su cui riposare.</descrizione>
+    </mostro>
+    <mostro id="M08" bioma="B05" grado_richiesto="5" costo="310">
+      <nome>Odogaron</nome>
+      <immagine>mostri/08_Odogaron.png</immagine>
+      <cibo_preferito>Bistecca Speziata</cibo_preferito>
+      <descrizione>Scattante e fedelissimo, corre in tondo per il recinto appena sente l&#x27;odore della mensa.</descrizione>
+    </mostro>
+    <mostro id="M09" bioma="B06" grado_richiesto="1" costo="50">
+      <nome>Dodogama</nome>
+      <immagine>mostri/09_Dodogama.png</immagine>
+      <cibo_preferito>Roccia Croccante</cibo_preferito>
+      <descrizione>Il beniamino della Commissione: sgranocchia pietre tutto il giorno e schiaccia pisolini con le guance piene.</descrizione>
+    </mostro>
+    <mostro id="M10" bioma="B01" grado_richiesto="1" costo="40">
+      <nome>Gran Jagras</nome>
+      <immagine>mostri/10_Gran Jagras.png</immagine>
+      <cibo_preferito>Costata Felyne</cibo_preferito>
+      <descrizione>Ha una criniera dorata soffice e un appetito sempre insaziabile.</descrizione>
+    </mostro>
+    <mostro id="M11" bioma="B03" grado_richiesto="1" costo="65">
+      <nome>Kulu-Ya-Ku</nome>
+      <immagine>mostri/11_Kulu Ya Ku.png</immagine>
+      <cibo_preferito>Uovo Dorato</cibo_preferito>
+      <descrizione>Stringe con orgoglio il suo sasso tondo preferito e lo mostra a chiunque passi vicino alla staccionata.</descrizione>
+    </mostro>
+    <mostro id="M12" bioma="B08" grado_richiesto="9" costo="700">
+      <nome>Nergigante</nome>
+      <immagine>mostri/12_Nergigante.png</immagine>
+      <cibo_preferito>Cristallo Spinoso</cibo_preferito>
+      <descrizione>Fa la faccia feroce e arruffa gli aculei, ma in realtà adora farsi grattare dietro le corna.</descrizione>
+    </mostro>
+    <mostro id="M13" bioma="B02" grado_richiesto="1" costo="75">
+      <nome>Pukei-Pukei</nome>
+      <immagine>mostri/13_Pukei Pukei.png</immagine>
+      <cibo_preferito>Bacca Sgranocchiata</cibo_preferito>
+      <descrizione>Gonfia la gola colorata e tira fuori la linguaccia buffa ogni volta che gli porti della frutta.</descrizione>
+    </mostro>
+    <mostro id="M14" bioma="B06" grado_richiesto="10" costo="800">
+      <nome>Kulve Taroth</nome>
+      <immagine>mostri/14_Kulve Taroth.png</immagine>
+      <cibo_preferito>Pepita Scintillante</cibo_preferito>
+      <descrizione>Avvolta in un manto d&#x27;oro lucente, ama collezionare qualsiasi oggetto luccicante nella sua grotta.</descrizione>
+    </mostro>
+    <mostro id="M15" bioma="B02" grado_richiesto="4" costo="240">
+      <nome>Anjanath</nome>
+      <immagine>mostri/15_Anjanath.png</immagine>
+      <cibo_preferito>Cosciotto Arrostito</cibo_preferito>
+      <descrizione>Starnutisce piccole scintille quando è emozionato e apre le vele dorsali per prendere il sole.</descrizione>
+    </mostro>
+    <mostro id="M16" bioma="B04" grado_richiesto="2" costo="120">
+      <nome>Tzitzi-Ya-Ku</nome>
+      <immagine>mostri/16_Tzizi Ya Ku.png</immagine>
+      <cibo_preferito>Bacca Luminosa</cibo_preferito>
+      <descrizione>Il fotografo ufficiale dello zoo: apre le antenne e scatta un flash ogni volta che qualcuno passa.</descrizione>
+    </mostro>
+    <mostro id="M17" bioma="B04" grado_richiesto="3" costo="170">
+      <nome>Paolumu</nome>
+      <immagine>mostri/17_Palumu.png</immagine>
+      <cibo_preferito>Nuvoletta di Cotone</cibo_preferito>
+      <descrizione>Gonfia il collare di pelo bianco e fluttuando nell&#x27;aria sembra un enorme peluche volante.</descrizione>
+    </mostro>
+    <mostro id="M18" bioma="B04" grado_richiesto="5" costo="330">
+      <nome>Legiana</nome>
+      <immagine>mostri/18_Legiana.png</immagine>
+      <cibo_preferito>Pesce Argentato</cibo_preferito>
+      <descrizione>Emette richiami melodiosi mentre plana con grazia tra i coralli più alti dell&#x27;altopiano.</descrizione>
+    </mostro>
+    <mostro id="M19" bioma="B05" grado_richiesto="8" costo="600">
+      <nome>Vaal Hazak</nome>
+      <immagine>mostri/19_Vaal Hazak.png</immagine>
+      <cibo_preferito>Fungo Fosforescente</cibo_preferito>
+      <descrizione>Avvolto in una nebbiolina misteriosa, è sorprendentemente calmo e ama la penombra silenziosa.</descrizione>
+    </mostro>
+    <mostro id="M20" bioma="B02" grado_richiesto="6" costo="400">
+      <nome>Mizutsune</nome>
+      <immagine>mostri/20_Mitzuzune.png</immagine>
+      <cibo_preferito>Pesce di Fiume</cibo_preferito>
+      <descrizione>Gioca scivolando sulle sue bolle di sapone profumate, riempiendo il bosco di riflessi arcobaleno.</descrizione>
+    </mostro>
+    <mostro id="M21" bioma="B02" grado_richiesto="2" costo="130">
+      <nome>Tobi-Kadachi</nome>
+      <immagine>mostri/21_Tobi Kadachi.png</immagine>
+      <cibo_preferito>Noce Elettrica</cibo_preferito>
+      <descrizione>Si arrampica sui rami più alti e strofina la coda soffice creando piccole scintille statiche.</descrizione>
+    </mostro>
+    <mostro id="M22" bioma="B03" grado_richiesto="6" costo="420">
+      <nome>Seregios</nome>
+      <immagine>mostri/22_Seregios.png</immagine>
+      <cibo_preferito>Frutto del Deserto</cibo_preferito>
+      <descrizione>Arruffa le scaglie dorate come una pigna gigante quando vuole mettersi in mostra.</descrizione>
+    </mostro>
+    <mostro id="M23" bioma="B08" grado_richiesto="11" costo="920">
+      <nome>Dalamadur</nome>
+      <immagine>mostri/23_Dalamadur.png</immagine>
+      <cibo_preferito>Meteora Stellare</cibo_preferito>
+      <descrizione>Un colosso serpentiforme che si attorciglia attorno alle cime del Santuario guardando le stelle.</descrizione>
+    </mostro>
+    <mostro id="M24" bioma="B08" grado_richiesto="9" costo="740">
+      <nome>Shagaru Magala</nome>
+      <immagine>mostri/24_Shagaru Magala.png</immagine>
+      <cibo_preferito>Polline Dorato</cibo_preferito>
+      <descrizione>Dispiega le grandi ali luminose avvolgendo la radura in un&#x27;aura dorata e solenne.</descrizione>
+    </mostro>
+    <mostro id="M25" bioma="B05" grado_richiesto="7" costo="500">
+      <nome>Gore Magala</nome>
+      <immagine>mostri/25_Gore Magala.png</immagine>
+      <cibo_preferito>Bacca d&#x27;Ombra</cibo_preferito>
+      <descrizione>Si avvolge nelle sue ali scure come un mantello misterioso e sbircia da sotto le corna.</descrizione>
+    </mostro>
+    <mostro id="M26" bioma="B06" grado_richiesto="6" costo="410">
+      <nome>Brachydios</nome>
+      <immagine>mostri/26_Brachydios.png</immagine>
+      <cibo_preferito>Gelatina Verde</cibo_preferito>
+      <descrizione>Si allena tirando pugni leggeri ai massi del recinto con i suoi guantoni fosforescenti.</descrizione>
+    </mostro>
+    <mostro id="M27" bioma="B02" grado_richiesto="6" costo="430">
+      <nome>Zinogre</nome>
+      <immagine>mostri/27_Zinogre.png</immagine>
+      <cibo_preferito>Insetto Tuono</cibo_preferito>
+      <descrizione>Ulula alla luna circondato dai suoi fedeli Insetti Tuono che gli illuminano la pelliccia.</descrizione>
+    </mostro>
+    <mostro id="M28" bioma="B03" grado_richiesto="6" costo="415">
+      <nome>Glavenus</nome>
+      <immagine>mostri/28_Glavenus.png</immagine>
+      <cibo_preferito>Minerale Incandescente</cibo_preferito>
+      <descrizione>Affila con cura la sua coda a spadone facendo sprizzare scintille sul terreno roccioso.</descrizione>
+    </mostro>
+    <mostro id="M29" bioma="B08" grado_richiesto="11" costo="900">
+      <nome>Alatreon</nome>
+      <immagine>mostri/29_Alatreon.png</immagine>
+      <cibo_preferito>Cristallo Elementale</cibo_preferito>
+      <descrizione>Padroneggia fuoco, ghiaccio e fulmini, cambiando umore e temperatura nella sua area.</descrizione>
+    </mostro>
+    <mostro id="M30" bioma="B02" grado_richiesto="1" costo="70">
+      <nome>Arzuros</nome>
+      <immagine>mostri/30_Azorus.png</immagine>
+      <cibo_preferito>Miele Dorato</cibo_preferito>
+      <descrizione>Va matto per il miele della Foresta Antica e si siede pigramente a leccarsi le zampe.</descrizione>
+    </mostro>
+    <mostro id="M31" bioma="B07" grado_richiesto="2" costo="115">
+      <nome>Lagombi</nome>
+      <immagine>mostri/31_Lagombi.png</immagine>
+      <cibo_preferito>Carota Ghiacciata</cibo_preferito>
+      <descrizione>Scivola a pancia in giù sul ghiaccio a tutta velocità muovendo le sue lunghe orecchie da coniglio.</descrizione>
+    </mostro>
+    <mostro id="M32" bioma="B04" grado_richiesto="6" costo="425">
+      <nome>Lagiacrus</nome>
+      <immagine>mostri/32_Lagiacrus.png</immagine>
+      <cibo_preferito>Pesce Elettrico</cibo_preferito>
+      <descrizione>Signore delle acque cristalline, riposa sul bordo della laguna con le creste dorsali azzurre.</descrizione>
+    </mostro>
+    <mostro id="M33" bioma="B04" grado_richiesto="2" costo="125">
+      <nome>Ludroth Reale</nome>
+      <immagine>mostri/33_Ludroth Reale.png</immagine>
+      <cibo_preferito>Spugna Succosa</cibo_preferito>
+      <descrizione>Si rotola nelle pozze d&#x27;acqua per mantenere sempre morbida e gonfia la sua criniera gialla.</descrizione>
+    </mostro>
+    <mostro id="M34" bioma="B03" grado_richiesto="2" costo="135">
+      <nome>Qurupeco</nome>
+      <immagine>mostri/34_Qurupeco.png</immagine>
+      <cibo_preferito>Pesce Canterino</cibo_preferito>
+      <descrizione>Imita i versi di tutti gli altri mostri dello zoo per fare scherzi ai visitatori.</descrizione>
+    </mostro>
+    <mostro id="M35" bioma="B05" grado_richiesto="8" costo="580">
+      <nome>Deviljho</nome>
+      <immagine>mostri/35_Deviljho.png</immagine>
+      <cibo_preferito>Bistecca Gigante</cibo_preferito>
+      <descrizione>Sempre affamato, passeggia con passo pesante sperando che qualcuno gli lanci uno spuntino.</descrizione>
+    </mostro>
+    <mostro id="M36" bioma="B07" grado_richiesto="6" costo="435">
+      <nome>Tigrex</nome>
+      <immagine>mostri/36_TIgrex.png</immagine>
+      <cibo_preferito>Carne Essiccata</cibo_preferito>
+      <descrizione>Ruggisce a pieni polmoni per salutare la Cacciatrice e poi si stiracchia come un grosso gatto.</descrizione>
+    </mostro>
+    <mostro id="M37" bioma="B02" grado_richiesto="5" costo="340">
+      <nome>Nargacuga</nome>
+      <immagine>mostri/37_Nargacuga.png</immagine>
+      <cibo_preferito>Pesce Fresco</cibo_preferito>
+      <descrizione>Nascosto tra le ombre dei cespugli, muove la coda piumata e fa le fusa quando lo accarezzi.</descrizione>
+    </mostro>
+    <mostro id="M38" bioma="B07" grado_richiesto="8" costo="620">
+      <nome>Kushala Daora</nome>
+      <immagine>mostri/38_Kushala Daora.png</immagine>
+      <cibo_preferito>Minerale d&#x27;Acciaio</cibo_preferito>
+      <descrizione>La sua corazza metallica luccica al sole mentre crea leggere brezze fresche attorno a sé.</descrizione>
+    </mostro>
+    <mostro id="M39" bioma="B08" grado_richiesto="9" costo="690">
+      <nome>Lunastra</nome>
+      <immagine>mostri/39_Lunastra.png</immagine>
+      <cibo_preferito>Fiamma Azzurra</cibo_preferito>
+      <descrizione>Maestosa imperatrice dalle fiamme blu, vigila sul Santuario accanto al suo compagno.</descrizione>
+    </mostro>
+    <mostro id="M40" bioma="B08" grado_richiesto="9" costo="690">
+      <nome>Teostra</nome>
+      <immagine>mostri/40_Teostra.png</immagine>
+      <cibo_preferito>Polvere Scintillante</cibo_preferito>
+      <descrizione>Scuote la criniera fiammeggiante spargendo scintille dorate come coriandoli.</descrizione>
+    </mostro>
+    <mostro id="M41" bioma="B02" grado_richiesto="8" costo="610">
+      <nome>Chameleos</nome>
+      <immagine>mostri/41_Chameleon.png</immagine>
+      <cibo_preferito>Fungo Invisibile</cibo_preferito>
+      <descrizione>Diventa trasparente per giocare a nascondino tra gli alberi e rubacchia gli snack con la lingua.</descrizione>
+    </mostro>
+    <mostro id="M42" bioma="B07" grado_richiesto="4" costo="250">
+      <nome>Blangonga</nome>
+      <immagine>mostri/42_Blanconga.png</immagine>
+      <cibo_preferito>Palla di Neve</cibo_preferito>
+      <descrizione>Capobranco dalla folta pelliccia bianca, si diverte a lanciare palle di neve soffice.</descrizione>
+    </mostro>
+    <mostro id="M43" bioma="B02" grado_richiesto="3" costo="180">
+      <nome>Congalala</nome>
+      <immagine>mostri/43_Congalala.png</immagine>
+      <cibo_preferito>Fungo Tartufo</cibo_preferito>
+      <descrizione>Si liscia con cura il ciuffo rosa sulla testa mentre cerca i funghi più profumati del bosco.</descrizione>
+    </mostro>
+    <mostro id="M44" bioma="B05" grado_richiesto="3" costo="190">
+      <nome>Khezu</nome>
+      <immagine>mostri/44_Khezu.png</immagine>
+      <cibo_preferito>Bistecca Pallida</cibo_preferito>
+      <descrizione>Si appende a testa in giù sulle stalattiti della grotta emettendo buffi versetti elettrici.</descrizione>
+    </mostro>
+    <mostro id="M45" bioma="B04" grado_richiesto="4" costo="260">
+      <nome>Plesioth</nome>
+      <immagine>mostri/45_Plesioth.png</immagine>
+      <cibo_preferito>Rana Pescatrice</cibo_preferito>
+      <descrizione>Spunta con la testa fuori dalla laguna osservando incuriosito tutto ciò che accade a riva.</descrizione>
+    </mostro>
+    <mostro id="M46" bioma="B03" grado_richiesto="5" costo="350">
+      <nome>Diablos</nome>
+      <immagine>mostri/46_Diablos.png</immagine>
+      <cibo_preferito>Cactus Succoso</cibo_preferito>
+      <descrizione>Nonostante le enormi corna minacciose, è un pacifico erbivoro che adora sgranocchiare cactus.</descrizione>
+    </mostro>
+    <mostro id="M47" bioma="B06" grado_richiesto="5" costo="360">
+      <nome>Gravios</nome>
+      <immagine>mostri/47_Gravios.png</immagine>
+      <cibo_preferito>Minerale Lavico</cibo_preferito>
+      <descrizione>Una fortezza vivente che sonnecchia vicino alle fumarole calde sbuffando nuvolette di vapore.</descrizione>
+    </mostro>
+    <mostro id="M48" bioma="B04" grado_richiesto="8" costo="640">
+      <nome>Kirin</nome>
+      <immagine>mostri/48_Kirin.png</immagine>
+      <cibo_preferito>Erba del Tuono</cibo_preferito>
+      <descrizione>Galoppa leggero sulle nuvole dell&#x27;altopiano lasciando dietro di sé piccole saette argentate.</descrizione>
+    </mostro>
+    <mostro id="M49" bioma="B08" grado_richiesto="12" costo="999">
+      <nome>Fatalis</nome>
+      <immagine>mostri/49_Fatalis.png</immagine>
+      <cibo_preferito>Gemma Leggendaria</cibo_preferito>
+      <descrizione>Il Drago Nero della leggenda: nella tua Riserva ha trovato finalmente pace e si lascia ammirare.</descrizione>
+    </mostro>
+    <mostro id="M50" bioma="B08" grado_richiesto="10" costo="840">
+      <nome>Lao-Shan Lung</nome>
+      <immagine>mostri/50_Lao Shan Lung.png</immagine>
+      <cibo_preferito>Roccia Antica</cibo_preferito>
+      <descrizione>Un gigante gentile dal passo lento che attraversa il Santuario come una montagna vivente.</descrizione>
+    </mostro>
+    <mostro id="M51" bioma="B02" grado_richiesto="5" costo="345">
+      <nome>Yian Garuga</nome>
+      <immagine>mostri/51_Yan Garuga.png</immagine>
+      <cibo_preferito>Insetto Amaro</cibo_preferito>
+      <descrizione>Un po&#x27; scorbutico ma intelligentissimo, arruffa le piume viola quando vuole attenzioni.</descrizione>
+    </mostro>
+    <mostro id="M52" bioma="B02" grado_richiesto="6" costo="440">
+      <nome>Rathalos</nome>
+      <immagine>mostri/52_Rathalos.png</immagine>
+      <cibo_preferito>Carne alla Griglia</cibo_preferito>
+      <descrizione>Il Re dei Cieli sorvola la Foresta Antica prima di posarsi sul suo posatoio preferito.</descrizione>
+    </mostro>
+    <mostro id="M53" bioma="B03" grado_richiesto="4" costo="270">
+      <nome>Rathian</nome>
+      <immagine>mostri/53_Rathian.png</immagine>
+      <cibo_preferito>Bacca Dorata</cibo_preferito>
+      <descrizione>La Regina della Terra pattuglia con fierezza le radure assicurandosi che tutto sia in ordine.</descrizione>
+    </mostro>
+    <mostro id="M54" bioma="B06" grado_richiesto="3" costo="185">
+      <nome>Basarios</nome>
+      <immagine>mostri/54_Basarios.png</immagine>
+      <cibo_preferito>Pietra Pomice</cibo_preferito>
+      <descrizione>Si mimetizza perfettamente tra i massi del recinto fingendo di essere una semplice roccia.</descrizione>
+    </mostro>
+    <mostro id="M55" bioma="B05" grado_richiesto="2" costo="130">
+      <nome>Gypceros</nome>
+      <immagine>mostri/55_Gipceros.png</immagine>
+      <cibo_preferito>Cristallo Lucido</cibo_preferito>
+      <descrizione>Fa il finto addormentato per attirare i visitatori e poi sbatte la cresta luminosa.</descrizione>
+    </mostro>
+    <mostro id="M56" bioma="B02" grado_richiesto="1" costo="80">
+      <nome>Yian Kut-Ku</nome>
+      <immagine>mostri/56_YYan Kut Ku.png</immagine>
+      <cibo_preferito>Konchu Croccante</cibo_preferito>
+      <descrizione>Buffo ed espressivo, apre le grandi orecchie a ventaglio appena vede arrivare la Cacciatrice.</descrizione>
+    </mostro>
+    <mostro id="M57" bioma="B01" grado_richiesto="1" costo="60">
+      <nome>Velocidrome</nome>
+      <immagine>mostri/57_Velocidorme.png</immagine>
+      <cibo_preferito>Bocconcino Felyne</cibo_preferito>
+      <descrizione>Agile e scattante con la sua cresta scarlatta, corre felice lungo il perimetro del Campo Base.</descrizione>
+    </mostro>
+    <mostro id="M58" bioma="B01" grado_richiesto="1" costo="70">
+      <nome>Bulldrome</nome>
+      <immagine>mostri/58_Bulldrome.png</immagine>
+      <cibo_preferito>Tartufo di Bosco</cibo_preferito>
+      <descrizione>Una palla di pelo con grandi zanne che trotterella allegra nella radura principale.</descrizione>
+    </mostro>
+    <mostro id="M59" bioma="B06" grado_richiesto="9" costo="730">
+      <nome>Rajang</nome>
+      <immagine>mostri/59_Rajang.png</immagine>
+      <cibo_preferito>Corno di Kirin</cibo_preferito>
+      <descrizione>Piccolo concentrato di energia pura: quando si emoziona il suo pelo diventa oro brillante.</descrizione>
+    </mostro>
+    <mostro id="M60" bioma="B06" grado_richiesto="4" costo="280">
+      <nome>Uragaan</nome>
+      <immagine>mostri/60_Uragaan.png</immagine>
+      <cibo_preferito>Pepita di Lava</cibo_preferito>
+      <descrizione>Si appallottola come una ruota gigante e rotola contento lungo la pista rocciosa.</descrizione>
+    </mostro>
+    <mostro id="M61" bioma="B07" grado_richiesto="5" costo="355">
+      <nome>Barioth</nome>
+      <immagine>mostri/61_Barioth.png</immagine>
+      <cibo_preferito>Pesce Artico</cibo_preferito>
+      <descrizione>Elegante wyvern dalle zanne d&#x27;avorio che balza agile da una roccia innevata all&#x27;altra.</descrizione>
+    </mostro>
+    <mostro id="M62" bioma="B05" grado_richiesto="4" costo="265">
+      <nome>Radobaan</nome>
+      <immagine>mostri/62_Radobaan.png</immagine>
+      <cibo_preferito>Osso Fossile</cibo_preferito>
+      <descrizione>Ricoperto di ossa come un&#x27;armatura sonora, rotola facendo un allegro ticchettio.</descrizione>
+    </mostro>
+    <mostro id="M63" bioma="B05" grado_richiesto="3" costo="195">
+      <nome>Gran Girros</nome>
+      <immagine>mostri/63_Gran Girros.png</immagine>
+      <cibo_preferito>Fungo Paralizzante</cibo_preferito>
+      <descrizione>Guida il suo piccolo branco tra le nebbie della Valle con il suo cappuccio da cobra.</descrizione>
+    </mostro>
+    <mostro id="M64" bioma="B03" grado_richiesto="3" costo="200">
+      <nome>Jyuratodus</nome>
+      <immagine>mostri/64_Jyuratodus.png</immagine>
+      <cibo_preferito>Pesce di Fango</cibo_preferito>
+      <descrizione>Ama fare lunghi bagni di fango termale rilassandosi al sole delle Guglie Selvagge.</descrizione>
+    </mostro>
+  </mostri_zoo>
+
+  <!-- =====================================================================
+       TAGLIE / MISSIONI GIORNALIERE (67 MISSIONI: 12 BASE + 5 PER OGNI GC)
+       ===================================================================== -->
+  <missioni>
+    <missione id="Q01" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Il Banchetto dello Chef</titolo>
+      <mostro_target>Gran Jagras (Fame Vorace)</mostro_target>
+      <descrizione>Nessun cacciatore affronta le terre selvagge a stomaco vuoto. Lo Chef Felyne ordina di gustare uno spuntino speciale.</descrizione>
+      <obiettivo>Concediti una bevanda calda o uno spuntino preferito e gustalo con calma senza guardare lo schermo per 10 minuti.</obiettivo>
+    </missione>
+
+    <missione id="Q02" grado_richiesto="1" tag="Raccolta" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Erbario della Foresta Antica</titolo>
+      <mostro_target>Pukei-Pukei (Esplorazione)</mostro_target>
+      <descrizione>Gli studiosi della Commissione richiedono campioni visivi della flora locale durante gli spostamenti quotidiani.</descrizione>
+      <obiettivo>Scatta una foto a una pianta, un fiore o un dettaglio naturale insolito che incontri oggi.</obiettivo>
+    </missione>
+
+    <missione id="Q03" grado_richiesto="1" tag="Ricerca Ecologica" rango="Basso Grado" stelle="2" xp="4" monete="40">
+      <titolo>Sulle Tracce degli Insetti Guida</titolo>
+      <mostro_target>Tobi-Kadachi (Curiosità)</mostro_target>
+      <descrizione>Una scia luminescente conduce verso mondi inesplorati di carta o pixel. Segui la traccia per aggiornare il Bestiario.</descrizione>
+      <obiettivo>Dedica almeno 20 minuti a leggere un libro, guardare un episodio di una serie TV o giocare a un videogioco.</obiettivo>
+    </missione>
+
+    <missione id="Q04" grado_richiesto="1" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="40">
+      <titolo>Pattugliamento dei Confini</titolo>
+      <mostro_target>Kulu-Ya-Ku (Passo Svelto)</mostro_target>
+      <descrizione>L&#x27;aria aperta tempra lo spirito dei membri della Quinta Flotta. Percorri un sentiero anche breve lontano dalla tana.</descrizione>
+      <obiettivo>Fai una passeggiata di almeno 15 minuti all&#x27;aperto oppure cambia strada rispetto al solito percorso.</obiettivo>
+    </missione>
+
+    <missione id="Q05" grado_richiesto="1" tag="Ricerca Ecologica" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Il Canto del Corno da Caccia</titolo>
+      <mostro_target>Legiana (Armonia)</mostro_target>
+      <descrizione>Le melodie dei cacciatori infondono coraggio e scacciano la stanchezza.</descrizione>
+      <obiettivo>Ascolta per intero una canzone che amavi anni fa oppure scopri un brano nuovo e salvalo tra i preferiti.</obiettivo>
+    </missione>
+
+    <missione id="Q06" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Affilatura della Lama</titolo>
+      <mostro_target>Barroth (Ordine e Disciplina)</mostro_target>
+      <descrizione>Un&#x27;arma ben affilata non rimbalza mai sulle corazze più dure. Riordina l&#x27;equipaggiamento prima della prossima spedizione.</descrizione>
+      <obiettivo>Metti in ordine un piccolo angolo della stanza, della scrivania o dello zaino.</obiettivo>
+    </missione>
+
+    <missione id="Q07" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Pozione di Vigore</titolo>
+      <mostro_target>Jyuratodus (Idratazione)</mostro_target>
+      <descrizione>Nel deserto delle Guglie Selvagge la resistenza cala in fretta senza le giuste scorte nella borraccia.</descrizione>
+      <obiettivo>Assicurati di bere almeno un litro e mezzo d&#x27;acqua nel corso della giornata.</obiettivo>
+    </missione>
+
+    <missione id="Q08" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="40">
+      <titolo>Rifugio del Palico</titolo>
+      <mostro_target>Paolumu (Sogni Soffici)</mostro_target>
+      <descrizione>Persino i cacciatori più instancabili devono tornare all&#x27;accampamento per recuperare la barra della stamina.</descrizione>
+      <obiettivo>Vai a dormire 30 minuti prima del solito oppure concediti un pisolino rigenerante.</obiettivo>
+    </missione>
+
+    <missione id="Q09" grado_richiesto="1" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="40">
+      <titolo>Scaglie del Tramonto</titolo>
+      <mostro_target>Rathalos (Cieli Infuocati)</mostro_target>
+      <descrizione>Quando il sole cala sopra Astera, il cielo si tinge dei colori delle squame di un drago antico.</descrizione>
+      <obiettivo>Cattura in foto il cielo, una nuvola particolare o un gioco di luci incontrato durante la giornata.</obiettivo>
+    </missione>
+
+    <missione id="Q10" grado_richiesto="1" tag="Creatività" rango="Basso Grado" stelle="2" xp="4" monete="40">
+      <titolo>Schizzo sul Taccuino del Cacciatore</titolo>
+      <mostro_target>Tzitzi-Ya-Ku (Ispirazione)</mostro_target>
+      <descrizione>Gli illustratori della Gilda documentano ogni creatura avvistata con rapidi tratti di carboncino.</descrizione>
+      <obiettivo>Disegna un piccolo scarabocchio o inventa un mostriciattolo su un foglio in 2 minuti.</obiettivo>
+    </missione>
+
+    <missione id="Q11" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35">
+      <titolo>Razione d&#x27;Emergenza</titolo>
+      <mostro_target>Dodogama (Golosità)</mostro_target>
+      <descrizione>Nelle profondità della Landa dei Cristalli serve energia immediata per mantenere alto il morale.</descrizione>
+      <obiettivo>Assaggia qualcosa di dolce o sfizioso che non mangi da un po&#x27; di tempo.</obiettivo>
+    </missione>
+
+    <missione id="Q12" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="45">
+      <titolo>Pausa al Campo Base</titolo>
+      <mostro_target>Anjanath (Quietare la Furia)</mostro_target>
+      <descrizione>Lontano dal frastuono delle battaglie, il fuoco del campo base offre pace ai sensi.</descrizione>
+      <obiettivo>Stacca completamente dai social e dalle notifiche per almeno un&#x27;ora questa sera.</obiettivo>
+    </missione>
+
+    <missione id="Q13" grado_richiesto="2" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="45">
+      <titolo>Miele della Foresta</titolo>
+      <mostro_target>Arzuros (Golosità)</mostro_target>
+      <descrizione>Arzuros ha segnalato un ottimo bottino dolce nei dintorni dell&#x27;avamposto.</descrizione>
+      <obiettivo>Fai una colazione o merenda particolarmente ricca con qualcosa che ti mette subito di buonumore.</obiettivo>
+    </missione>
+
+    <missione id="Q14" grado_richiesto="2" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="45">
+      <titolo>Bagno Termale di Seliana</titolo>
+      <mostro_target>Ludroth Reale (Relax)</mostro_target>
+      <descrizione>Le sorgenti calde rigenerano i muscoli dopo una lunga settimana di esplorazioni.</descrizione>
+      <obiettivo>Concediti una doccia calda rilassante o una routine skincare curata senza alcuna fretta.</obiettivo>
+    </missione>
+
+    <missione id="Q15" grado_richiesto="2" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="50">
+      <titolo>Volo del Paolumu</titolo>
+      <mostro_target>Paolumu (Leggerezza)</mostro_target>
+      <descrizione>Prendere una boccata d&#x27;aria fresca aiuta a schiarire i pensieri più pesanti.</descrizione>
+      <obiettivo>Esci sul balcone, al parco o in giardino per 10 minuti respirando profondamente lontano dal telefono.</obiettivo>
+    </missione>
+
+    <missione id="Q16" grado_richiesto="2" tag="Ricerca Ecologica" rango="Basso Grado" stelle="2" xp="4" monete="45">
+      <titolo>Eco del Qurupeco</titolo>
+      <mostro_target>Qurupeco (Curiosità)</mostro_target>
+      <descrizione>Un richiamo curioso attira l&#x27;attenzione dei ricercatori verso nuove storie.</descrizione>
+      <obiettivo>Ascolta un episodio di un podcast, un audiolibro o guarda un video interessante su un tema nuovo.</obiettivo>
+    </missione>
+
+    <missione id="Q17" grado_richiesto="2" tag="Creatività" rango="Basso Grado" stelle="2" xp="4" monete="50">
+      <titolo>Diario di Caccia</titolo>
+      <mostro_target>Poogie (Ricordi)</mostro_target>
+      <descrizione>Annotare le piccole vittorie quotidiane rende ogni cacciatrice più consapevole.</descrizione>
+      <obiettivo>Scrivi 3 cose belle o divertenti che ti sono successe negli ultimi giorni.</obiettivo>
+    </missione>
+
+    <missione id="Q18" grado_richiesto="3" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="55">
+      <titolo>Caccia ai Funghi Rari</titolo>
+      <mostro_target>Congalala (Esplorazione)</mostro_target>
+      <descrizione>Nel sottobosco della Foresta Antica si nascondono ingredienti sorprendenti.</descrizione>
+      <obiettivo>Aggiungi una verdura, un frutto o un ingrediente sano che non mangi spesso al tuo pasto di oggi.</obiettivo>
+    </missione>
+
+    <missione id="Q19" grado_richiesto="3" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="55">
+      <titolo>Sentiero delle Liane</titolo>
+      <mostro_target>Yian Kut-Ku (Agilità)</mostro_target>
+      <descrizione>Anche un piccolo cambiamento nella routine riattiva l&#x27;istinto dell&#x27;esploratrice.</descrizione>
+      <obiettivo>Fai almeno 5.000 passi oggi oppure scegli le scale al posto dell&#x27;ascensore.</obiettivo>
+    </missione>
+
+    <missione id="Q20" grado_richiesto="3" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="55">
+      <titolo>Nido Morbido</titolo>
+      <mostro_target>Tobi-Kadachi (Riposo)</mostro_target>
+      <descrizione>Preparare la tana per la notte garantisce bonus difensivi al risveglio.</descrizione>
+      <obiettivo>Cambia le lenzuola, sistema i cuscini o profuma la stanza prima di andare a dormire.</obiettivo>
+    </missione>
+
+    <missione id="Q21" grado_richiesto="3" tag="Sfida Sociale" rango="Basso Grado" stelle="2" xp="4" monete="55">
+      <titolo>Segnale di Fumo</titolo>
+      <mostro_target>Gypceros (Contatto)</mostro_target>
+      <descrizione>Un lampo luminoso avvisa gli alleati che stai pensando a loro.</descrizione>
+      <obiettivo>Manda un meme, una foto buffa o un vocale veloce a qualcuno per strappargli un sorriso.</obiettivo>
+    </missione>
+
+    <missione id="Q22" grado_richiesto="3" tag="Creatività" rango="Basso Grado" stelle="2" xp="5" monete="60">
+      <titolo>Collezione di Minerali</titolo>
+      <mostro_target>Basarios (Pazienza)</mostro_target>
+      <descrizione>Liberare spazio digitale alleggerisce lo zaino quanto svuotare la cassa oggetti.</descrizione>
+      <obiettivo>Elimina almeno 20 foto inutili o screenshot vecchi dalla galleria del telefono.</obiettivo>
+    </missione>
+
+    <missione id="Q23" grado_richiesto="4" tag="Spedizione" rango="Basso Grado" stelle="3" xp="5" monete="65">
+      <titolo>Traversata delle Dune</titolo>
+      <mostro_target>Diablos (Resistenza)</mostro_target>
+      <descrizione>Le Guglie Selvagge mettono alla prova la tenacia delle esploratici più esperte.</descrizione>
+      <obiettivo>Completa una commissione fuori casa o una faccenda pratica che rimandavi da qualche giorno.</obiettivo>
+    </missione>
+
+    <missione id="Q24" grado_richiesto="4" tag="Mensa Felyne" rango="Basso Grado" stelle="3" xp="5" monete="65">
+      <titolo>Infuso delle Guglie</titolo>
+      <mostro_target>Rathian (Equilibrio)</mostro_target>
+      <descrizione>Una bevanda aromatica calma lo spirito dopo aver pattugliato il deserto.</descrizione>
+      <obiettivo>Prepara una tisana, un tè freddo o una bevanda speciale fatta in casa.</obiettivo>
+    </missione>
+
+    <missione id="Q25" grado_richiesto="4" tag="Coccola" rango="Basso Grado" stelle="3" xp="5" monete="65">
+      <titolo>Scudo di Pietra</titolo>
+      <mostro_target>Uragaan (Protezione)</mostro_target>
+      <descrizione>Saper dire di no alle richieste superflue è la miglior difesa di ogni cacciatrice.</descrizione>
+      <obiettivo>Prenditi un&#x27;ora libera tutta per te senza sensi di colpa e senza impegni.</obiettivo>
+    </missione>
+
+    <missione id="Q26" grado_richiesto="4" tag="Ricerca Ecologica" rango="Basso Grado" stelle="3" xp="5" monete="65">
+      <titolo>Avvistamento Acquatico</titolo>
+      <mostro_target>Plesioth (Osservazione)</mostro_target>
+      <descrizione>Lungo le rive si nascondono riflessi e dettagli che sfuggono a chi corre.</descrizione>
+      <obiettivo>Fermati 5 minuti a osservare l&#x27;acqua (un fiume, una fontana, il mare o la pioggia) senza fretta.</obiettivo>
+    </missione>
+
+    <missione id="Q27" grado_richiesto="4" tag="Creatività" rango="Basso Grado" stelle="3" xp="5" monete="70">
+      <titolo>Armatura Lucida</titolo>
+      <mostro_target>Radobaan (Cura)</mostro_target>
+      <descrizione>Prendersi cura del proprio stile aumenta il carisma in tutto l&#x27;avamposto.</descrizione>
+      <obiettivo>Indossa un capo d&#x27;abbigliamento o un accessorio che ti fa sentire particolarmente bene oggi.</obiettivo>
+    </missione>
+
+    <missione id="Q28" grado_richiesto="5" tag="Caccia Grossa" rango="Alto Grado" stelle="3" xp="5" monete="75">
+      <titolo>Abbattere il Drago della Procrastinazione</titolo>
+      <mostro_target>Nergigante (Sfida Mentale)</mostro_target>
+      <descrizione>Un Drago Anziano minaccia la tua serenità accumulando compiti in sospeso.</descrizione>
+      <obiettivo>Completa finalmente quella commissione, messaggio o compito importante che rimandi da giorni.</obiettivo>
+    </missione>
+
+    <missione id="Q29" grado_richiesto="5" tag="Spedizione" rango="Alto Grado" stelle="3" xp="5" monete="75">
+      <titolo>Spedizione nelle Terre Selvagge</titolo>
+      <mostro_target>Odogaron (Esplorazione)</mostro_target>
+      <descrizione>Oltre i confini conosciuti della mappa si nascondono scorci mai cartografati prima d&#x27;ora.</descrizione>
+      <obiettivo>Visita un quartiere, un parco, una libreria o un locale in cui non sei mai stata.</obiettivo>
+    </missione>
+
+    <missione id="Q30" grado_richiesto="5" tag="Mensa Felyne" rango="Alto Grado" stelle="3" xp="5" monete="75">
+      <titolo>L&#x27;Alchimista di Astera</titolo>
+      <mostro_target>Rathian (Maestria Culinaria)</mostro_target>
+      <descrizione>Combinare ingredienti sconosciuti nel calderone può generare potenti elisir dal sapore unico.</descrizione>
+      <obiettivo>Cucina o prepara da zero una ricetta nuova (anche semplice, come un dolce o una bevanda speciale).</obiettivo>
+    </missione>
+
+    <missione id="Q31" grado_richiesto="5" tag="Sfida Sociale" rango="Alto Grado" stelle="3" xp="5" monete="70">
+      <titolo>Richiamo della Gilda</titolo>
+      <mostro_target>Zinogre (Legame del Branco)</mostro_target>
+      <descrizione>Nessun cacciatore è davvero solo quando può lanciare un razzo SOS ai propri compagni.</descrizione>
+      <obiettivo>Scrivi un messaggio inaspettato a un&#x27;amica o a qualcuno che non senti da tempo.</obiettivo>
+    </missione>
+
+    <missione id="Q32" grado_richiesto="5" tag="Raccolta" rango="Alto Grado" stelle="3" xp="5" monete="70">
+      <titolo>Caccia al Tesoro Urbana</titolo>
+      <mostro_target>Barioth (Occhio Acuto)</mostro_target>
+      <descrizione>I ricercatori cercano frammenti cromatici sparsi tra le vie della città.</descrizione>
+      <obiettivo>Trova e fotografa 3 oggetti dello stesso colore durante una passeggiata.</obiettivo>
+    </missione>
+
+    <missione id="Q33" grado_richiesto="6" tag="Caccia Grossa" rango="Alto Grado" stelle="3" xp="5" monete="80">
+      <titolo>Addestramento nell&#x27;Arena</titolo>
+      <mostro_target>Tigrex (Forza Bruta)</mostro_target>
+      <descrizione>Per schivare gli assalti dei wyvern più feroci servono riflessi pronti e muscoli sciolti.</descrizione>
+      <obiettivo>Fai una sessione di movimento, stretching, yoga o allenamento di almeno 20 minuti.</obiettivo>
+    </missione>
+
+    <missione id="Q34" grado_richiesto="6" tag="Creatività" rango="Alto Grado" stelle="3" xp="5" monete="75">
+      <titolo>Forgiatura dell&#x27;Equipaggiamento</titolo>
+      <mostro_target>Glavenus (Arte della Forgia)</mostro_target>
+      <descrizione>Il fabbro della Gilda batte il ferro con pazienza per dare forma a nuove creazioni.</descrizione>
+      <obiettivo>Dedica almeno 30 minuti a un hobby manuale o creativo (disegno, bricolage, scrittura, musica).</obiettivo>
+    </missione>
+
+    <missione id="Q35" grado_richiesto="6" tag="Spedizione" rango="Alto Grado" stelle="3" xp="5" monete="75">
+      <titolo>Mercante Ambulante</titolo>
+      <mostro_target>Banbaro (Curiosità)</mostro_target>
+      <descrizione>L&#x27;Argosy è appena attraccato al porto con mercanzie rare provenienti da terre lontane.</descrizione>
+      <obiettivo>Fai un giro tra bancarelle, mercatini, negozi dell&#x27;usato o fumetterie.</obiettivo>
+    </missione>
+
+    <missione id="Q36" grado_richiesto="6" tag="Sfida Sociale" rango="Alto Grado" stelle="3" xp="5" monete="80">
+      <titolo>Sinergia del Branco</titolo>
+      <mostro_target>Nargacuga (Intesa Perfetta)</mostro_target>
+      <descrizione>Le cacce migliori nascono quando la squadra pianifica insieme la prossima mossa.</descrizione>
+      <obiettivo>Proponi o organizza un&#x27;uscita, una chiamata o una serata insieme.</obiettivo>
+    </missione>
+
+    <missione id="Q37" grado_richiesto="6" tag="Coccola" rango="Alto Grado" stelle="3" xp="5" monete="80">
+      <titolo>Bolle di Sapone di Mizutsune</titolo>
+      <mostro_target>Mizutsune (Armonia)</mostro_target>
+      <descrizione>Le bolle profumate spazzano via ogni tensione accumulata durante la caccia.</descrizione>
+      <obiettivo>Concediti un trattamento di benessere (maschera viso, scrub, bagno caldo o massaggio).</obiettivo>
+    </missione>
+
+    <missione id="Q38" grado_richiesto="7" tag="Ricerca Ecologica" rango="Alto Grado" stelle="3" xp="5" monete="85">
+      <titolo>Osservazione dei Wyvern Volanti</titolo>
+      <mostro_target>Bazelgeuse (Sguardo al Cielo)</mostro_target>
+      <descrizione>Dalle vette più alte dell&#x27;avamposto si possono ammirare le costellazioni del Nuovo Mondo.</descrizione>
+      <obiettivo>Fermati qualche minuto a guardare le stelle, la luna o il panorama da un punto alto.</obiettivo>
+    </missione>
+
+    <missione id="Q39" grado_richiesto="7" tag="Creatività" rango="Alto Grado" stelle="3" xp="5" monete="80">
+      <titolo>Cronache dell&#x27;Archivista</titolo>
+      <mostro_target>Brachydios (Memoria Esplosiva)</mostro_target>
+      <descrizione>Ogni immagine custodita nella gilda racconta una storia che merita di essere trascritta.</descrizione>
+      <obiettivo>Scegli la foto più bella scattata nell&#x27;ultimo mese e raccontane il ricordo in due righe.</obiettivo>
+    </missione>
+
+    <missione id="Q40" grado_richiesto="7" tag="Coccola" rango="Alto Grado" stelle="3" xp="5" monete="85">
+      <titolo>Scudo contro il Caos</titolo>
+      <mostro_target>Diablos (Difesa Totale)</mostro_target>
+      <descrizione>Alza lo scudo e respingi ogni fonte di stress per rigenerare completamente la salute.</descrizione>
+      <obiettivo>Dedica un&#x27;ora intera alla lettura tranquilla o alla tua serie preferita senza distrazioni.</obiettivo>
+    </missione>
+
+    <missione id="Q41" grado_richiesto="7" tag="Spedizione" rango="Alto Grado" stelle="4" xp="6" monete="90">
+      <titolo>Caccia all&#x27;Alba</titolo>
+      <mostro_target>Rathalos (Puntualità)</mostro_target>
+      <descrizione>Chi si sveglia presto conquista i migliori materiali prima che gli altri arrivino.</descrizione>
+      <obiettivo>Svegliati un po&#x27; prima e goditi una mattina lenta con colazione calma e zero fretta.</obiettivo>
+    </missione>
+
+    <missione id="Q42" grado_richiesto="7" tag="Mensa Felyne" rango="Alto Grado" stelle="3" xp="5" monete="85">
+      <titolo>Degustazione Esotica</titolo>
+      <mostro_target>Gore Magala (Scoperta)</mostro_target>
+      <descrizione>Assaggiare piatti provenienti da tradizioni lontane amplia gli orizzonti della Mensa.</descrizione>
+      <obiettivo>Ordina o cucina un piatto tipico di una cucina straniera che non mangi da tempo.</obiettivo>
+    </missione>
+
+    <missione id="Q43" grado_richiesto="8" tag="Caccia Grossa" rango="Alto Grado" stelle="4" xp="6" monete="95">
+      <titolo>La Carica del Deviljho</titolo>
+      <mostro_target>Deviljho (Determinazione)</mostro_target>
+      <descrizione>Affrontare a testa alta una giornata impegnativa richiede grinta da vero cacciatore.</descrizione>
+      <obiettivo>Porta a termine un&#x27;attività impegnativa di studio, lavoro o organizzazione domestica.</obiettivo>
+    </missione>
+
+    <missione id="Q44" grado_richiesto="8" tag="Ricerca Ecologica" rango="Alto Grado" stelle="4" xp="6" monete="90">
+      <titolo>Galoppo del Kirin</titolo>
+      <mostro_target>Kirin (Ispirazione)</mostro_target>
+      <descrizione>Un lampo improvviso illumina nuove idee e progetti futuri.</descrizione>
+      <obiettivo>Fai una lista di 5 posti che vorresti visitare o 5 esperienze che vorresti fare quest&#x27;anno.</obiettivo>
+    </missione>
+
+    <missione id="Q45" grado_richiesto="8" tag="Spedizione" rango="Alto Grado" stelle="4" xp="6" monete="95">
+      <titolo>Venti di Kushala</titolo>
+      <mostro_target>Kushala Daora (Aria Nuova)</mostro_target>
+      <descrizione>Rinnovare l&#x27;ambiente attorno a sé porta subito una ventata di energia fresca.</descrizione>
+      <obiettivo>Riordina un cassetto, l&#x27;armadio o la libreria regalando o mettendo via ciò che non usi più.</obiettivo>
+    </missione>
+
+    <missione id="Q46" grado_richiesto="8" tag="Sfida Sociale" rango="Alto Grado" stelle="4" xp="6" monete="95">
+      <titolo>Tè con Chameleos</titolo>
+      <mostro_target>Chameleos (Complicità)</mostro_target>
+      <descrizione>Anche nelle giornate piene, trovare tempo per una chiacchierata sincera ricarica lo spirito.</descrizione>
+      <obiettivo>Fai una telefonata o prendi un caffè/tè dal vivo con un&#x27;amica per aggiornarvi con calma.</obiettivo>
+    </missione>
+
+    <missione id="Q47" grado_richiesto="8" tag="Coccola" rango="Alto Grado" stelle="4" xp="6" monete="95">
+      <titolo>Riposo nella Valle Silente</titolo>
+      <mostro_target>Vaal Hazak (Rigenerazione)</mostro_target>
+      <descrizione>Staccare la spina completamente permette al corpo di recuperare al 100%.</descrizione>
+      <obiettivo>Vai a dormire senza portare il telefono vicino al letto e concediti un riposo profondo.</obiettivo>
+    </missione>
+
+    <missione id="Q48" grado_richiesto="9" tag="Caccia Grossa" rango="Grado Maestro" stelle="4" xp="6" monete="110">
+      <titolo>Ruggito del Nergigante</titolo>
+      <mostro_target>Nergigante (Coraggio)</mostro_target>
+      <descrizione>Solo chi ha raggiunto il Grado Maestro può affrontare i Draghi Anziani a testa alta.</descrizione>
+      <obiettivo>Affronta una conversazione, una telefonata o una decisione importante che stavi rimandando.</obiettivo>
+    </missione>
+
+    <missione id="Q49" grado_richiesto="9" tag="Sfida Sociale" rango="Grado Maestro" stelle="4" xp="6" monete="110">
+      <titolo>Il Legame con il Drago Anziano</titolo>
+      <mostro_target>Teostra &amp; Lunastra (Alleanza)</mostro_target>
+      <descrizione>I legami più forti illuminano anche le terre più oscure con un gesto inatteso.</descrizione>
+      <obiettivo>Fai un gesto gentile o una piccola sorpresa inaspettata a una persona cara.</obiettivo>
+    </missione>
+
+    <missione id="Q50" grado_richiesto="9" tag="Spedizione" rango="Grado Maestro" stelle="4" xp="6" monete="115">
+      <titolo>Attraversamento delle Guglie Coralline</titolo>
+      <mostro_target>Namielle (Sentieri Selvaggi)</mostro_target>
+      <descrizione>Scala i sentieri immersi nella natura fino a raggiungere la vetta.</descrizione>
+      <obiettivo>Percorri un sentiero nella natura, un trekking leggero o una lunga camminata al mare o in montagna.</obiettivo>
+    </missione>
+
+    <missione id="Q51" grado_richiesto="9" tag="Mensa Felyne" rango="Grado Maestro" stelle="4" xp="6" monete="115">
+      <titolo>Furia Golosa del Rajang</titolo>
+      <mostro_target>Rajang (Energia)</mostro_target>
+      <descrizione>Un banchetto degno di un vero cacciatore di Grado Maestro.</descrizione>
+      <obiettivo>Prepara da zero un pranzo o una cena completa curando anche l&#x27;impiattamento.</obiettivo>
+    </missione>
+
+    <missione id="Q52" grado_richiesto="9" tag="Creatività" rango="Grado Maestro" stelle="4" xp="6" monete="115">
+      <titolo>Luce dello Shagaru</titolo>
+      <mostro_target>Shagaru Magala (Espressione)</mostro_target>
+      <descrizione>Lascia brillare il tuo lato creativo senza preoccuparti del risultato.</descrizione>
+      <obiettivo>Scrivi, disegna, suona o crea qualcosa di originale dedicandoci almeno 45 minuti.</obiettivo>
+    </missione>
+
+    <missione id="Q53" grado_richiesto="10" tag="Spedizione" rango="Grado Maestro" stelle="4" xp="6" monete="120">
+      <titolo>Grande Spedizione nel Nuovo Mondo</titolo>
+      <mostro_target>Velkhana (Orizzonti Lontani)</mostro_target>
+      <descrizione>Prepara lo zaino e salpa verso territori distanti dalle solite rotte quotidiane.</descrizione>
+      <obiettivo>Fai una gita fuori porta di mezza giornata o di una giornata intera.</obiettivo>
+    </missione>
+
+    <missione id="Q54" grado_richiesto="10" tag="Mensa Felyne" rango="Grado Maestro" stelle="4" xp="6" monete="120">
+      <titolo>Banchetto Reale di Seliana</titolo>
+      <mostro_target>Kulve Taroth (Eleganza)</mostro_target>
+      <descrizione>Solo i cacciatori leggendari accedono alle portate più pregiate della mensa di Seliana.</descrizione>
+      <obiettivo>Cena in un ristorante mai provato prima oppure ordina il tuo piatto preferito in assoluto.</obiettivo>
+    </missione>
+
+    <missione id="Q55" grado_richiesto="10" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="125">
+      <titolo>La Prova della Stella Zaffiro</titolo>
+      <mostro_target>Xeno&#x27;jiiva (Ignorare la Paura)</mostro_target>
+      <descrizione>Solo chi osa avventurarsi nell&#x27;ignoto merita di portare il titolo di Stella Zaffiro.</descrizione>
+      <obiettivo>Esci dalla tua zona di comfort provando un&#x27;attività o un&#x27;esperienza mai fatta prima.</obiettivo>
+    </missione>
+
+    <missione id="Q56" grado_richiesto="10" tag="Coccola" rango="Grado Maestro" stelle="4" xp="6" monete="120">
+      <titolo>Silenzio nelle Terre dei Sogni</titolo>
+      <mostro_target>Lao-Shan Lung (Calma)</mostro_target>
+      <descrizione>Un ritiro totale dal mondo digitale per ritrovare l&#x27;equilibrio interiore.</descrizione>
+      <obiettivo>Trascorri un&#x27;intera mezza giornata offline, senza telefono né computer.</obiettivo>
+    </missione>
+
+    <missione id="Q57" grado_richiesto="10" tag="Raccolta" rango="Grado Maestro" stelle="4" xp="6" monete="120">
+      <titolo>Tesoro della Kulve Taroth</titolo>
+      <mostro_target>Kulve Taroth (Gratificazione)</mostro_target>
+      <descrizione>Premiare i propri sforzi rende il percorso della caccia ancora più appagante.</descrizione>
+      <obiettivo>Fatti un piccolo regalo o concediti uno sfizio che desideravi da tempo.</obiettivo>
+    </missione>
+
+    <missione id="Q58" grado_richiesto="11" tag="Ricerca Ecologica" rango="Grado Maestro" stelle="4" xp="6" monete="130">
+      <titolo>Sinfonia del Nuovo Mondo</titolo>
+      <mostro_target>Shara Ishvalda (Risonanza)</mostro_target>
+      <descrizione>Lasciati trasportare dalle vibrazioni dell&#x27;arte e della musica dal vivo.</descrizione>
+      <obiettivo>Assisti a un concerto, uno spettacolo teatrale, una mostra o un evento culturale dal vivo.</obiettivo>
+    </missione>
+
+    <missione id="Q59" grado_richiesto="11" tag="Creatività" rango="Grado Maestro" stelle="5" xp="7" monete="130">
+      <titolo>Opera della Maestra Forgiatrice</titolo>
+      <mostro_target>Alatreon (Perfezione Elementale)</mostro_target>
+      <descrizione>Plasma una creazione degna di essere esposta nella sala trofei della Commissione.</descrizione>
+      <obiettivo>Completa un progetto personale o creativo dall&#x27;inizio alla fine e celebralo.</obiettivo>
+    </missione>
+
+    <missione id="Q60" grado_richiesto="11" tag="Spedizione" rango="Grado Maestro" stelle="5" xp="7" monete="130">
+      <titolo>Sotto il Cielo del Dalamadur</titolo>
+      <mostro_target>Dalamadur (Meraviglia)</mostro_target>
+      <descrizione>Ammirare l&#x27;immensità del cielo mette ogni preoccupazione nella giusta prospettiva.</descrizione>
+      <obiettivo>Organizza un&#x27;uscita serale per guardare il tramonto o il cielo stellato lontano dalle luci.</obiettivo>
+    </missione>
+
+    <missione id="Q61" grado_richiesto="11" tag="Sfida Sociale" rango="Grado Maestro" stelle="4" xp="6" monete="125">
+      <titolo>Convivio della Quinta Flotta</titolo>
+      <mostro_target>Zorah Magdaros (Uniti)</mostro_target>
+      <descrizione>Le storie più belle nascono attorno a un tavolo condiviso con le persone giuste.</descrizione>
+      <obiettivo>Organizza una cena, un aperitivo o un pomeriggio di giochi insieme agli amici.</obiettivo>
+    </missione>
+
+    <missione id="Q62" grado_richiesto="11" tag="Coccola" rango="Grado Maestro" stelle="4" xp="6" monete="130">
+      <titolo>Equilibrio Elementale</titolo>
+      <mostro_target>Alatreon (Armonia)</mostro_target>
+      <descrizione>Un&#x27;intera giornata costruita solo attorno a ciò che ti fa stare bene.</descrizione>
+      <obiettivo>Pianifica e vivi una giornata libera seguendo solo i tuoi ritmi e i tuoi desideri.</obiettivo>
+    </missione>
+
+    <missione id="Q63" grado_richiesto="12" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="150">
+      <titolo>L&#x27;Assedio del Fatalis</titolo>
+      <mostro_target>Fatalis (Drago Nero)</mostro_target>
+      <descrizione>La prova suprema della Commissione: un&#x27;impresa impegnativa che richiede tutta la tua determinazione.</descrizione>
+      <obiettivo>Affronta e chiudi una grande sfida personale, un esame, un progetto o un ostacolo importante.</obiettivo>
+    </missione>
+
+    <missione id="Q64" grado_richiesto="12" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="150">
+      <titolo>La Leggenda della Quinta Flotta</titolo>
+      <mostro_target>Zorah Magdaros (Nuovi Orizzonti)</mostro_target>
+      <descrizione>Guarda indietro a tutte le cacce vinte e traccia la rotta per la prossima grande avventura.</descrizione>
+      <obiettivo>Scrivi una pagina di bilancio dei traguardi raggiunti quest&#x27;anno e scegli il prossimo grande obiettivo.</obiettivo>
+    </missione>
+
+    <missione id="Q65" grado_richiesto="12" tag="Spedizione" rango="Grado Maestro" stelle="5" xp="7" monete="145">
+      <titolo>Orizzonte della Maestra Cacciatrice</titolo>
+      <mostro_target>Fatalis (Libertà)</mostro_target>
+      <descrizione>Nessun confine può fermare chi ha conquistato il grado più alto della Gilda.</descrizione>
+      <obiettivo>Pianifica un viaggio, un weekend fuori o un&#x27;avventura speciale per i prossimi mesi.</obiettivo>
+    </missione>
+
+    <missione id="Q66" grado_richiesto="12" tag="Sfida Sociale" rango="Grado Maestro" stelle="5" xp="7" monete="145">
+      <titolo>Celebrazione ad Astera</titolo>
+      <mostro_target>Poogie &amp; la Gilda (Festa)</mostro_target>
+      <descrizione>Tutto l&#x27;avamposto festeggia la tua promozione a Maestra Cacciatrice!</descrizione>
+      <obiettivo>Festeggia i tuoi traguardi concedendoti una serata speciale con chi vuoi bene.</obiettivo>
+    </missione>
+
+    <missione id="Q67" grado_richiesto="12" tag="Creatività" rango="Grado Maestro" stelle="5" xp="7" monete="150">
+      <titolo>Capsula del Tempo della Gilda</titolo>
+      <mostro_target>Fatalis (Eredità)</mostro_target>
+      <descrizione>Lascia un messaggio alla te stessa del futuro prima di iniziare la prossima spedizione.</descrizione>
+      <obiettivo>Scrivi una lettera alla te stessa da rileggere tra un anno con i tuoi sogni e propositi.</obiettivo>
+    </missione>
+  </missioni>
+</commissione_gilda>
