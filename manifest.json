@@ -2,14 +2,22 @@
   "name": "Bacheca della Commissione — Astera",
   "short_name": "Bacheca Astera",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a1410",
   "theme_color": "#2b2118",
   "icons": [
     {
       "src": "./mostri/00_auriel.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./mostri/00_auriel.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
