@@ -1,853 +1,1899 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Bacheca della Commissione</title>
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Gilda Astera">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Metamorphous&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome per icone -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --color-bg: #14110e;
-            --color-board: #261d14;
-            --color-board-light: #3a2e21;
-            --color-parchment: #f2e3c6;
-            --color-parchment-dark: #d8c39e;
-            --color-gold: #d4af37;
-            --color-gold-bright: #ffd700;
-            --color-bronze: #8c6239;
-            --color-green: #3b7a57;
-            --color-green-light: #4ade80;
-            --color-red: #9e2a2b;
-            --color-accent: #e07a5f;
-            --color-text-dark: #2b1f14;
-            --color-text-light: #f5eedc;
-            --font-title: 'Cinzel', serif;
-            --font-ornate: 'Metamorphous', cursive;
-            --font-body: 'Quicksand', sans-serif;
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--color-bg);
-            color: var(--color-text-light);
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            padding-top: var(--safe-top);
-            padding-bottom: calc(70px + var(--safe-bottom));
-            background-image: radial-gradient(circle at 50% 20%, #2f2216 0%, #14110e 80%);
-        }
-
-        /* --- STILE CORNICI E ORNATI MH --- */
-        .mh-border {
-            border: 3px double var(--color-gold);
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 4px 8px rgba(0,0,0,0.5);
-            background-color: var(--color-board);
-            position: relative;
-        }
-
-        .mh-border::before {
-            content: '';
-            position: absolute;
-            top: 2px; left: 2px; right: 2px; bottom: 2px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            pointer-events: none;
-        }
-
-        /* --- INTESTAZIONE --- */
-        header {
-            background: linear-gradient(180deg, #23180f 0%, #150d07 100%);
-            border-bottom: 3px solid var(--color-gold);
-            padding: calc(10px + var(--safe-top)) 16px 12px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.7);
-        }
-
-        .header-decor {
-            font-size: 10px;
-            color: var(--color-gold);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            font-family: var(--font-title);
-            opacity: 0.8;
-            margin-bottom: 2px;
-        }
-
-        header h1 {
-            font-family: var(--font-title);
-            font-size: 1.5rem;
-            color: var(--color-gold);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            letter-spacing: 1px;
-        }
-
-        header p {
-            font-size: 0.8rem;
-            color: #b59b7c;
-            font-style: italic;
-        }
-
-        /* --- BARRA STATUS CACCIATRICE --- */
-        .status-bar {
-            background: #1b120a;
-            border: 2px solid var(--color-bronze);
-            border-radius: 8px;
-            margin: 12px 16px 6px;
-            padding: 10px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            position: relative;
-        }
-
-        .status-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .hunter-name-container {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .hunter-name {
-            font-family: var(--font-title);
-            font-size: 1.1rem;
-            color: var(--color-gold-bright);
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .hunter-name i {
-            font-size: 0.8rem;
-            opacity: 0.7;
-        }
-
-        .hunter-rank-badge {
-            background: var(--color-gold);
-            color: var(--color-text-dark);
-            font-family: var(--font-title);
-            font-weight: 800;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-
-        .rank-title {
-            font-size: 0.8rem;
-            color: #d8c39e;
-            font-style: italic;
-        }
-
-        .xp-container {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .xp-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            color: #c9b097;
-        }
-
-        .xp-bar-bg {
-            background: #0c0805;
-            height: 10px;
-            border-radius: 5px;
-            border: 1px solid #4a3622;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .xp-bar-fill {
-            background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%);
-            height: 100%;
-            width: 0%;
-            transition: width 0.6s cubic-bezier(0.1, 0.8, 0.2, 1);
-            box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-        }
-
-        .wallet-and-stats {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 4px;
-            border-top: 1px solid rgba(212, 175, 55, 0.15);
-            padding-top: 6px;
-        }
-
-        .currency {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-family: var(--font-title);
-            font-size: 1rem;
-            color: var(--color-gold-bright);
-        }
-
-        .currency i {
-            color: var(--color-gold);
-        }
-
-        .zoo-count {
-            font-size: 0.75rem;
-            color: #c9b097;
-        }
-
-        /* --- COMPAGNO AURIEL --- */
-        .auriel-companion {
-            background: linear-gradient(135deg, #2b1f14 0%, #1f150d 100%);
-            border: 2px solid var(--color-gold);
-            border-radius: 12px;
-            margin: 8px 16px;
-            padding: 12px;
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            position: relative;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
-        }
-
-        .auriel-companion:active {
-            transform: scale(0.99);
-        }
-
-        .auriel-avatar-wrapper {
-            position: relative;
-            width: 70px;
-            height: 70px;
-            flex-shrink: 0;
-            border: 2px solid var(--color-gold);
-            border-radius: 50%;
-            background: #140d07;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-        }
-
-        .auriel-avatar-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-        }
-
-        .auriel-badge {
-            position: absolute;
-            bottom: -3px;
-            right: -3px;
-            background: var(--color-gold);
-            color: var(--color-text-dark);
-            font-size: 0.65rem;
-            font-weight: bold;
-            padding: 1px 4px;
-            border-radius: 4px;
-            border: 1px solid #140d07;
-        }
-
-        .auriel-bubble {
-            background: #f7ebd3;
-            color: #2b1f14;
-            border-radius: 12px;
-            padding: 8px 12px;
-            font-size: 0.82rem;
-            line-height: 1.3;
-            position: relative;
-            flex-grow: 1;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
-        }
-
-        .auriel-bubble::after {
-            content: '';
-            position: absolute;
-            left: -8px;
-            top: 25px;
-            width: 0; height: 0;
-            border-top: 6px solid transparent;
-            border-bottom: 6px solid transparent;
-            border-right: 8px solid #f7ebd3;
-        }
-
-        .auriel-name-label {
-            font-family: var(--font-title);
-            font-size: 0.72rem;
-            color: var(--color-bronze);
-            text-transform: uppercase;
-            font-weight: bold;
-            margin-bottom: 2px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        /* --- TAB CONTENT --- */
-        .tab-content {
-            display: none;
-            flex-grow: 1;
-            padding: 8px 16px 20px;
-        }
-
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- SCHERMATA BACHECA --- */
-        .board-title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            padding: 0 2px;
-        }
-
-        .board-title-row h2 {
-            font-family: var(--font-title);
-            font-size: 1.1rem;
-            color: var(--color-gold);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .reroll-btn {
-            background: linear-gradient(180deg, #94683d 0%, #593c20 100%);
-            border: 1.5px solid var(--color-gold);
-            color: var(--color-text-light);
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.72rem;
-            font-family: var(--font-title);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .reroll-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            background: #332519;
-            border-color: #554433;
-        }
-
-        .quest-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .quest-card {
-            background-color: var(--color-parchment);
-            background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.2) 0%, transparent 100%);
-            color: var(--color-text-dark);
-            border: 2px solid #543a24;
-            border-radius: 8px;
-            padding: 14px;
-            position: relative;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 0 15px rgba(100,70,40,0.15);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .quest-card.completed {
-            background-color: #d1cca8;
-            opacity: 0.85;
-            border-color: #7a6e50;
-        }
-
-        .quest-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px dashed rgba(84, 58, 36, 0.3);
-            padding-bottom: 5px;
-        }
-
-        .quest-tag {
-            background: #4a3622;
-            color: #f7ebd3;
-            font-size: 0.65rem;
-            font-family: var(--font-title);
-            padding: 2px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .quest-stars {
-            color: #b57a15;
-            font-size: 0.7rem;
-            letter-spacing: 1px;
-        }
-
-        .quest-body h3 {
-            font-family: var(--font-title);
-            font-size: 1.05rem;
-            color: #42250d;
-            margin-bottom: 3px;
-        }
-
-        .quest-target {
-            font-size: 0.75rem;
-            font-weight: bold;
-            color: #873615;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: 6px;
-        }
-
-        .quest-desc {
-            font-size: 0.75rem;
-            color: #574636;
-            line-height: 1.3;
-            font-style: italic;
-            margin-bottom: 6px;
-        }
-
-        .quest-objective {
-            background: rgba(84, 58, 36, 0.08);
-            border-left: 3px solid #8c6239;
-            padding: 6px 8px;
-            font-size: 0.8rem;
-            color: #2b1a0c;
-            font-weight: 600;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .quest-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 4px;
-            padding-top: 6px;
-            border-top: 1px dashed rgba(84, 58, 36, 0.2);
-        }
-
-        .quest-rewards {
-            display: flex;
-            gap: 10px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            color: #3b230d;
-        }
-
-        .reward-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .reward-item .fa-coins {
-            color: #c98a12;
-        }
-
-        .reward-item .fa-award {
-            color: #226b3c;
-        }
-
-        .quest-btn {
-            background: linear-gradient(180deg, #3d8c54 0%, #1e592f 100%);
-            border: 1px solid #14401f;
-            color: white;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-family: var(--font-title);
-            font-size: 0.75rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            transition: transform 0.1s;
-        }
-
-        .quest-btn:active {
-            transform: scale(0.95);
-        }
-
-        .clear-stamp {
-            position: absolute;
-            top: 25px;
-            right: 15px;
-            transform: rotate(-15deg);
-            border: 3px solid #9e2a2b;
-            color: #9e2a2b;
-            font-family: var(--font-title);
-            font-size: 0.9rem;
-            font-weight: 900;
-            padding: 3px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            background: rgba(242, 227, 198, 0.85);
-            pointer-events: none;
-            display: none;
-        }
-
-        .quest-card.completed .clear-stamp {
-            display: block;
-            animation: stampAnim 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        @keyframes stampAnim {
-            0% { transform: scale(3) rotate(-35deg); opacity: 0; }
-            100% { transform: scale(1) rotate(-12deg); opacity: 0.85; }
-        }
-
-        /* --- SCHERMATA RISERVA E BIOMI --- */
-        .biome-nav {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-            scrollbar-width: none;
-        }
-
-        .biome-nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        .biome-tab {
-            flex-shrink: 0;
-            background: #2b1f14;
-            border: 1.5px solid #4a3622;
-            color: #b59b7c;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-family: var(--font-title);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .biome-tab.active {
-            background: var(--color-gold);
-            color: var(--color-text-dark);
-            border-color: var(--color-gold-bright);
-            font-weight: bold;
-        }
-
-        .biome-banner {
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 12px;
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--color-gold);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-        }
-
-        .biome-banner::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(180deg, rgba(15,10,5,0.4) 0%, rgba(15,10,5,0.85) 100%);
-            z-index: 1;
-        }
-
-        .biome-banner-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .biome-banner h3 {
-            font-family: var(--font-title);
-            font-size: 1.15rem;
-            color: var(--color-gold-bright);
-        }
-
-        .biome-banner p {
-            font-size: 0.72rem;
-            color: #d8c39e;
-            margin-top: 2px;
-        }
-
-        .zoo-enclosure {
-            background: #1c150f;
-            border: 2px solid #3d2b1a;
-            border-radius: 12px;
-            padding: 16px;
-            min-height: 250px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            background-image: radial-gradient(rgba(212,175,55,0.03) 1px, transparent 1px);
-            background-size: 16px 16px;
-        }
-
-        .empty-enclosure {
-            text-align: center;
-            color: #8c6e51;
-            font-size: 0.85rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            padding: 40px 10px;
-        }
-
-        .empty-enclosure i {
-            font-size: 2.2rem;
-            color: #4a3622;
-        }
-
-        .monster-sprite-card {
-            background: #2a1e15;
-            border: 1.5px solid var(--color-gold);
-            border-radius: 8px;
-            padding: 8px;
-            width: 105px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-
-        .monster-sprite-card:active {
-            transform: scale(0.96);
-        }
-
-        .monster-sprite-img-wrapper {
-            width: 64px;
-            height: 64px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #17100a;
-            border-radius: 6px;
-            border: 1px solid #47321e;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .monster-sprite-img {
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-        }
-
-        .monster-sprite-img.fallback {
-            font-size: 1.8rem;
-            color: var(--color-gold);
-        }
-
-        .monster-sprite-name {
-            font-size: 0.75rem;
-            font-family: var(--font-title);
-            color: var(--color-text-light);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            width: 100%;
-        }
-
-        .monster-sprite-tag {
-            font-size: 0.58rem;
-            background: #402c19;
-            color: #d4af37;
-            padding: 1px 4px;
-            border-radius: 3px;
-        }
-
-        /* --- SCHERMATA BESTIARIO --- */
-        .search-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .search-bar {
-            flex-grow: 1;
-            background: #1a120b;
-            border: 1.5px solid #4a3622;
-            border-radius: 6px;
-            color: var(--color-text-light);
-            padding: 8px 12px;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-        }
-
-        .search-bar:focus {
-            outline: none;
-            border-color: var(--color-gold);
-        }
-
-        .filter-select {
-            background: #23180f;
-            border: 1.5px solid #4a3622;
-            color: var(--color-text-light);
-            padding: 8px;
-            border-radius: 6px;
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-        }
-
-        .bestiary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 10px;
-        }
-
-        .bestiary-card {
-            background: #211710;
-            border: 1.5px solid #42301f;
-            border-radius: 8px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            position: relative;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-        }
-
-        .bestiary-card.locked {
-            opacity: 0.65;
-            background: #17100a;
-            border-color: #2b1f14;
-        }
-
-        .bestiary-card.owned {
-            border-color: var(--color-gold);
-            background: linear-gradient(180deg, #2b1e13 0%, #1c130b 100%);
-        }
-
-        .bestiary-card-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.65rem;
-            color: #b59b7c;
-        }
-
-        .bestiary-img-container {
-            height: 75px;
-            background: #120b06;
-            border-radius: 6px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(212,175,55,0.1);
-        }
-
-        .bestiary-img-container.silhouette img {
-            filter: brightness(0) invert(0.15);
-        }
-
-        .bestiary-card h4 {
-            font-family: var(--font-title);
-            font-size: 0.82rem;
-            color: var(--color-text-light);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .bestiary-card.owned h4 {
-            color: var(--color-gold-bright);
-        }
-
-        .bestiary-cost {
-            font-size: 0.72rem;
-            font-weight: bold;
-            color: var(--color-gold-bright);
-            display: flex;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .bestiary-req {
-            font-size: 0.65rem;
-            color: #e07a5f;
-            font-style: italic;
-        }
-
-        .recruit-btn {
-            background: linear-gradient(180deg, #c48a1c 0%, #7d5208 100%);
-            border: 1px solid #472d00;
-            color: white;
-            padding: 5px;
-            border-radius: 4px;
-            font-size: 0.68rem;
-            font-family: var(--font-title);
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            text-align: center;
-        }
-
-        .recruit-btn:disabled {
-            background: #2b221a;
-            border-color: #3d3126;
-            color: #705b4a;
-            cursor: not-allowed;
-        }
-
-        .owned-badge {
-            background: #14532d;
-            color: #4ade80;
-            font-size: 0.62rem;
-            text-align: center;
-            padding: 3px;
-            border-radius: 4px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        /* --- SCHERMATA DIARIO --- */
-        .diary-summary {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .summary-box {
-            background: #1e150e;
-            border: 1.5px solid #42301f;
-            border-radius:
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bacheca Astera" />
+  <meta name="theme-color" content="#1e1510" />
+  <link rel="apple-touch-icon" href="mostri/00_auriel.jpg" />
+  <link rel="icon" type="image/jpeg" href="mostri/00_auriel.jpg" />
+  <title>Bacheca della Commissione — Astera</title>
+  <style>
+    :root {
+      --bg-dark: #18110c;
+      --bg-wood: #281b12;
+      --bg-wood-light: #3a271a;
+      --parchment: #f5ebd6;
+      --parchment-dark: #e6d5b4;
+      --parchment-border: #bfa374;
+      --ink: #2c1e12;
+      --ink-muted: #664d36;
+      --gold: #e5b24c;
+      --gold-bright: #ffd36e;
+      --crimson: #a82820;
+      --crimson-light: #d1382e;
+      --emerald: #2e7d4b;
+      --emerald-light: #3da362;
+      --sapphire: #266094;
+      --purple-master: #6f3596;
+      --shadow-card: 0 8px 20px rgba(0,0,0,0.45);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, #382518 0%, #18110c 75%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+      color: var(--parchment);
+      min-height: 100vh;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(82px + var(--safe-bottom));
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER & HUNTER CARD ================= */
+    .guild-header {
+      background: linear-gradient(180deg, #2b1c12 0%, #1e130c 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guild-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .guild-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffd36e 0%, #b88024 100%);
+      border: 2px solid #fff3d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(229, 178, 76, 0.45);
+    }
+
+    .guild-titles h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guild-titles p {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: #c7b08e;
+    }
+
+    .currency-pills {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(229,178,76,0.5);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold-bright);
+    }
+
+    .pill.pr-pill {
+      border-color: rgba(88, 175, 255, 0.55);
+      color: #8fd0ff;
+    }
+
+    /* Hunter Progress Strip */
+    .hunter-strip {
+      margin-top: 10px;
+      background: rgba(255, 245, 224, 0.06);
+      border: 1px solid rgba(229, 178, 76, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .hunter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .gc-badge {
+      background: linear-gradient(135deg, var(--crimson), #7a1812);
+      border: 1px solid var(--gold);
+      color: #fff;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .gc-badge.alto { background: linear-gradient(135deg, #b85d19, #7c3808); }
+    .gc-badge.maestro { background: linear-gradient(135deg, #6f3596, #421a5e); }
+
+    .hunter-rank-title {
+      font-weight: 700;
+      color: var(--parchment);
+      font-size: 12px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pr-next-label {
+      font-size: 11px;
+      color: #c9b496;
+      white-space: nowrap;
+    }
+
+    .xp-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(0,0,0,0.55);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b9eff, #7ce0ff);
+      border-radius: 99px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .tab-view { display: none; animation: fadeIn 0.25s ease; }
+    .tab-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= AURIEL PALICO BANNER ================= */
+    .palico-card {
+      background: linear-gradient(135deg, #332216 0%, #24170e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .palico-card:active { transform: scale(0.985); }
+
+    .palico-avatar-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #fff8eb;
+      border: 2.5px solid var(--gold-bright);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .palico-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .palico-speech {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .palico-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .palico-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .palico-tap-hint {
+      font-size: 10px;
+      color: #bfa582;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    .palico-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.38;
+      color: #fff6e5;
+      font-style: italic;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .btn-small {
+      background: rgba(229, 178, 76, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-small:active { transform: scale(0.95); }
+
+    /* ================= QUEST PARCHMENT CARDS ================= */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quest-card {
+      background: linear-gradient(180deg, #f8efe0 0%, #ebd9b9 100%);
+      color: var(--ink);
+      border: 2px solid var(--parchment-border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quest-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+    }
+
+    .quest-card.completed {
+      opacity: 0.88;
+      background: linear-gradient(180deg, #e7decb 0%, #d7c7a8 100%);
+    }
+
+    .quest-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quest-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-wood);
+      color: var(--gold-bright);
+    }
+
+    .quest-new-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--crimson);
+      color: #fff;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .quest-stars {
+      font-size: 12px;
+      color: #c97a00;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .quest-title {
+      margin: 2px 0 3px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #231409;
+    }
+
+    .quest-target {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .quest-desc {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .quest-obj-box {
+      background: rgba(255, 255, 255, 0.65);
+      border-left: 3.5px solid var(--crimson);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #1f130a;
+      margin-bottom: 12px;
+    }
+
+    .quest-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px dashed rgba(102, 77, 54, 0.35);
+      padding-top: 10px;
+    }
+
+    .quest-rewards {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .rew-z { color: #9c6500; }
+    .rew-pr { color: #1d5d96; }
+
+    .btn-complete {
+      background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald) 100%);
+      color: #fff;
+      border: 1.5px solid #1b5430;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-complete:active { transform: scale(0.95); }
+
+    .stamp-clear {
+      border: 2.5px solid var(--crimson);
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transform: rotate(-4deg);
+      letter-spacing: 0.8px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* ================= ZOO & BIOMES ================= */
+    .biome-filter-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .biome-filter-bar::-webkit-scrollbar { display: none; }
+
+    .biome-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(229,178,76,0.3);
+      color: var(--parchment);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .biome-chip.active {
+      background: var(--gold);
+      color: #1f1308;
+      border-color: #fff3d1;
+    }
+
+    .biome-banner {
+      background: linear-gradient(135deg, rgba(46, 125, 75, 0.25), rgba(30, 21, 16, 0.85));
+      border: 1px solid rgba(229, 178, 76, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .biome-banner h3 { margin: 0 0 2px; font-size: 14px; color: var(--gold-bright); }
+    .biome-banner p { margin: 0; font-size: 11.5px; color: #d6c3a5; }
+
+    .monster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .monster-card {
+      background: linear-gradient(180deg, #322217 0%, #21150e 100%);
+      border: 1.5px solid rgba(229,178,76,0.35);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .monster-card:active { transform: scale(0.97); }
+
+    .monster-card.locked {
+      border-color: rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, #221913 0%, #16100c 100%);
+    }
+
+    .monster-gc-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0,0,0,0.65);
+      color: var(--gold-bright);
+      border: 1px solid rgba(229,178,76,0.4);
+    }
+
+    .monster-heart {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 12px;
+      background: rgba(0,0,0,0.55);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .monster-img-box {
+      width: 104px;
+      height: 104px;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255,245,224,0.14) 0%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .monster-img-box img {
+      max-width: 96px;
+      max-height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.55));
+      transition: transform 0.25s ease;
+    }
+
+    .monster-card.locked .monster-img-box img {
+      filter: brightness(0.12) contrast(1.2);
+      opacity: 0.55;
+    }
+
+    .monster-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--parchment);
+      margin: 0 0 3px;
+    }
+
+    .monster-sub {
+      font-size: 11px;
+      color: #bfa582;
+      margin: 0 0 8px;
+    }
+
+    .btn-adopt {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffd36e 0%, #d4962a 100%);
+      color: #241507;
+    }
+
+    .btn-adopt:disabled {
+      background: rgba(255,255,255,0.1);
+      color: #8c7a65;
+      cursor: not-allowed;
+    }
+
+    .btn-pet {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(112, 214, 151, 0.5);
+      background: rgba(46, 125, 75, 0.28);
+      color: #9bf2ba;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= MODAL DETAIL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: linear-gradient(180deg, #f8efe0 0%, #e8d5b3 100%);
+      color: var(--ink);
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
+      position: relative;
+      animation: popIn 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(0,0,0,0.12);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin: 6px auto 10px;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35));
+    }
+
+    .modal-img.silhouette {
+      filter: brightness(0.12);
+      opacity: 0.6;
+    }
+
+    .modal-title { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: #241409; }
+    .modal-biome { font-size: 12px; font-weight: 700; color: var(--crimson); margin-bottom: 10px; }
+    .modal-desc { font-size: 13.5px; line-height: 1.45; color: #3d2a1a; margin-bottom: 12px; }
+    .modal-food {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--parchment-border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ================= PROFILE & STATS ================= */
+    .profile-card {
+      background: linear-gradient(180deg, #322217 0%, #22160e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(229,178,76,0.25);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 18px; font-weight: 900; color: var(--gold-bright); }
+    .stat-lbl { font-size: 10.5px; color: #c7b08e; margin-top: 2px; }
+
+    .name-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .name-input-row input {
+      flex: 1;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: 13px;
+      user-select: text;
+    }
+
+    .history-item {
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, #261910 0%, #170f0a 100%);
+      border-top: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.65);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #a89274;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn .nav-icon { font-size: 20px; }
+
+    .nav-btn.active {
+      color: var(--gold-bright);
+      background: rgba(229, 178, 76, 0.15);
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, #2e7d4b, #1c5230);
+      border: 1.5px solid var(--gold-bright);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="guild-header">
+    <div class="header-top">
+      <div class="guild-title-wrap">
+        <div class="guild-crest">🐉</div>
+        <div class="guild-titles">
+          <h1 id="appTitle">Bacheca della Commissione</h1>
+          <p id="appSubtitle">Avamposto di Astera • Riserva Ecologica</p>
+        </div>
+      </div>
+      <div class="currency-pills">
+        <div class="pill"><span>💰</span><span id="zennyDisplay">0z</span></div>
+        <div class="pill pr-pill"><span>📘</span><span id="prDisplay">0 PR</span></div>
+      </div>
+    </div>
+
+    <div class="hunter-strip">
+      <div class="hunter-row">
+        <span class="gc-badge" id="gcBadge">GC 1</span>
+        <span class="hunter-rank-title" id="gcTitle">Recluta della Quinta Flotta</span>
+        <span class="pr-next-label" id="prNextLabel">0 / 90 PR</span>
+      </div>
+      <div class="xp-bar-bg">
+        <div class="xp-bar-fill" id="xpBarFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- TAB 1: BACHECA MISSIONI -->
+    <section class="tab-view active" id="view-bacheca">
+      <!-- Auriel Palico Box -->
+      <div class="palico-card" onclick="nextAurielQuote()" title="Tocca per una nuova frase di Auriel">
+        <div class="palico-avatar-wrap">
+          <img src="mostri/00_auriel.jpg" alt="Auriel" onerror="this.style.display='none'; this.parentElement.innerHTML='🐱';" />
+        </div>
+        <div class="palico-speech">
+          <div class="palico-name-row">
+            <span class="palico-name" id="palicoName">🐾 Auriel</span>
+            <span class="palico-tap-hint">Tocca per parlare</span>
+          </div>
+          <p class="palico-text" id="palicoQuote">Caricamento consigli della Gilda...</p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">📜 Taglie del Giorno</h2>
+        <button class="btn-small" onclick="rerollDailyQuests()">🔄 Cambia Taglie</button>
+      </div>
+
+      <div class="quest-list" id="dailyQuestList"></div>
+    </section>
+
+    <!-- TAB 2: RISERVA ECOLOGICA (ZOO) -->
+    <section class="tab-view" id="view-zoo">
+      <div class="section-header">
+        <h2 class="section-title">🌿 Riserva Ecologica</h2>
+        <span class="pill" id="zooCountBadge">1 / 65 Ospiti</span>
+      </div>
+
+      <div class="biome-filter-bar" id="biomeFilterBar"></div>
+      <div class="biome-banner" id="biomeBanner"></div>
+      <div class="monster-grid" id="zooMonsterGrid"></div>
+    </section>
+
+    <!-- TAB 3: BESTIARIO COMPLETO (64 + POOGIE) -->
+    <section class="tab-view" id="view-bestiario">
+      <div class="section-header">
+        <h2 class="section-title">📖 Bestiario della Gilda</h2>
+        <span class="pill" id="bestiaryBadge">1 / 65 Scoperti</span>
+      </div>
+      <p style="font-size:12px; color:#c9b496; margin:0 0 12px;">
+        Sali di Grado Cacciatore per sbloccare nuove specie da accogliere nella tua Riserva Ecologica.
+      </p>
+      <div class="monster-grid" id="bestiaryGrid"></div>
+    </section>
+
+    <!-- TAB 4: TESSERA CACCIATRICE -->
+    <section class="tab-view" id="view-profilo">
+      <div class="profile-card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="palico-avatar-wrap" style="width:56px; height:56px;">
+            <img src="mostri/00_auriel.jpg" alt="Auriel" />
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--gold-bright); font-weight:800;">TESSERA DELLA QUINTA FLOTTA</div>
+            <div style="font-size:18px; font-weight:900;" id="profileHunterName">Cacciatrice</div>
+            <div style="font-size:12px; color:#cbb698;" id="profileRankLine">GC 1 • Basso Grado</div>
+          </div>
+        </div>
+
+        <div class="name-input-row">
+          <input type="text" id="hunterNameInput" placeholder="Inserisci il tuo nome Cacciatrice..." maxlength="24" />
+          <button class="btn-small" onclick="saveHunterName()">Salva</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statCompleted">0</div>
+            <div class="stat-lbl">Taglie Vinte</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statUnlockedQuests">12 / 67</div>
+            <div class="stat-lbl">Taglie Sbloccate</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statMonsters">1 / 65</div>
+            <div class="stat-lbl">Mostri Ospitati</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">🏆 Diario delle Ultime Imprese</h2>
+      </div>
+      <div id="questHistoryList"></div>
+
+      <div style="margin-top:24px; text-align:center;">
+        <button class="btn-small" style="border-color:#a82820; color:#ff8a80;" onclick="resetAllProgress()">
+          ⚠️ Azzera Progressi di Gioco
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DETTAGLIO MOSTRO -->
+  <div class="modal-backdrop" id="monsterModal" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeMonsterModal()">✕</button>
+      <div id="modalGcTag" class="quest-tag" style="display:inline-block; margin-bottom:4px;">GC 1</div>
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <h3 id="modalName" class="modal-title">Nome Mostro</h3>
+      <div id="modalBiome" class="modal-biome">Bioma</div>
+      <p id="modalDesc" class="modal-desc">Descrizione</p>
+      <div id="modalFood" class="modal-food">🍎 Cibo preferito: ...</div>
+      <div id="modalActionArea"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="bacheca" onclick="switchTab('bacheca', this)">
+      <span class="nav-icon">📜</span>
+      <span>Bacheca</span>
+    </button>
+    <button class="nav-btn" data-tab="zoo" onclick="switchTab('zoo', this)">
+      <span class="nav-icon">🌿</span>
+      <span>Riserva</span>
+    </button>
+    <button class="nav-btn" data-tab="bestiario" onclick="switchTab('bestiario', this)">
+      <span class="nav-icon">📖</span>
+      <span>Bestiario</span>
+    </button>
+    <button class="nav-btn" data-tab="profilo" onclick="switchTab('profilo', this)">
+      <span class="nav-icon">🎖️</span>
+      <span>Tessera</span>
+    </button>
+  </nav>
+
+  <!-- EMBEDDED XML FALLBACK (identico a testi_gilda_monster_hunter.xml) -->
+  <script id="fallback-xml" type="application/xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<commissione_gilda>
+  <configurazione>
+    <titolo_app>Bacheca della Commissione</titolo_app>
+    <sottotitolo_villaggio>Avamposto di Astera • Riserva Ecologica</sottotitolo_villaggio>
+    <nome_cacciatrice_default>Cacciatrice</nome_cacciatrice_default>
+    <valuta_nome>Zenny</valuta_nome>
+    <valuta_simbolo>z</valuta_simbolo>
+    <xp_nome>Punti Ricerca</xp_nome>
+    <xp_simbolo>PR</xp_simbolo>
+    <timbro_completamento>QUEST CLEAR!</timbro_completamento>
+  </configurazione>
+  <compagno_felyne>
+    <nome>Auriel</nome>
+    <frasi_incoraggiamento>
+      <frase>Miao-gnifico lavoro, Cacciatrice! La bacheca brilla oggi!</frase>
+      <frase>Non partire mai a stomaco vuoto: passa in Mensa prima di una taglia, miao!</frase>
+      <frase>Ho affilato gli artigli e lucidato il tuo diario di caccia, nya!</frase>
+      <frase>Un vero cacciatore sa quando colpire... e quando schiacciare un pisolino al sole!</frase>
+      <frase>Ogni piccola impresa avvicina al Grado Maestro, continua così, miao!</frase>
+      <frase>Oggi è un gran giorno per cacciare... Ma prima dobbiamo uscire dal letto!</frase>
+      <frase>Dobbiamo affrontare il mostro più temibile, la Miail!</frase>
+      <frase>Oggi farò il cosplay del team rocket. Miao, proprio così!</frase>
+      <frase>Se tu sei la segretaria e io il tuo assistente, qual'è il mio titolo?</frase>
+      <frase>Ogni cacciatore sa che idratarsi è importante!</frase>
+      <frase>Due principesse come noi non dovrebbero sporcarsi le mani combattendo, i mostri dovrebbero arrendersi al nostro passaggio!</frase>
+      <frase>Fate spazio alla regina della caccia, all'imperatrice dei Fatalis... sua maestà, Myriam!</frase>
+      <frase>Oggi mi prendo una pausa. A domani!</frase>
+      <frase>Quando arriverai al Grado di Miaestra Cacciatrice avrò un aumento? o almeno uno stipendio?</frase>
+      <frase>Ho visto il tuo feed Instagram... eheheheh</frase>
+      <frase>Oggi vado io a caccia, tu rimani qui a riposare!</frase>
+      <frase>Ieri sono andata in palestra, oggi mi fa male tutto!</frase>
+      <frase>Non possiamo rimanere a casa oggi? Non mi va!</frase>
+      <frase>Ho ben più di 50 frasi da dire, le scoprirai tutte?</frase>
+      <frase>Sai che non sono un gatto, vero? Sono un felyne!</frase>
+      <frase>Oggi è il santo patrono dei gatti. Niente lavoro!</frase>
+      <frase>Penso che dovremmo migliorare la nostra armatura, oggi shopping!</frase>
+      <frase>Ho ingaggiato una gatta delle pulizie per miagliorare la cache dell'app</frase>
+      <frase>Quale credi sia il modo miao-gliore per cucinare un dodogama? Secondo me al forno!</frase>
+      <frase>Ieri ho bevuto un po troppo e mi sono persa un Velkhana, mi aiuti a ritrovarlo?</frase>
+      <frase>Chissà quanti mostri affronteremo insieme, non finirammo mai!</frase>
+      <frase>Un'altra quest anche oggi!? Ma è solo ieri che ne abbiamo completata una!</frase>
+      <frase>Già di ritorno? Ti sono mancata eh?</frase>
+      <frase>Oggi hai fatto un gran lavoro, festeggiamo con una pizza!</frase>
+      <frase>Miao miao miao!</frase>
+      <frase>Oggi sarò io la cacciatrice e tu la mia assistente!</frase>
+      <frase>All'avventura, cosa ci aspetterà oggi?</frase>
+      <frase>Guarda quegli altri sciocchi, non sanno che sono davanti ad un cacciatrice miaognifica!</frase>
+      <frase>Una volta sono uscita fouori durante una tempesta. E' stata un'esperienza scioccante!</frase>
+      <frase>Ho commissionato un quadro per festeggiare i tuoi risultati, arriva il 31 febbriaio!</frase>
+      <frase>Ottimo lavoro, continuiamo cosi!</frase>
+      <frase>Oggi rimango a riposare, ci vediamo domani!</frase>
+      <frase>Prima di uscire che ne dici di sistemare tutte le quest completate in ordine alfabetico?</frase>
+      <frase>Al contrario di quello che si può pensare io e il Kirin non siamo imparentati!</frase>
+      <frase>Lo sai che so suonare i bonghi? La prossima volta incanterò i mostri a suon di musica!</frase>
+      <frase>Ho deciso che oggi declamerò le mie poesie: Miao miao, miao miao miao, miao miao, miao. Miao-gnifica!</frase>
+      <frase>Se domani ti svegliassi come mostro, quale saresti?</frase>
+      <frase>Ho deciso che anche io ho bisogno di un titolo, da ora in poi sarò Auriel, la polpetta fumante!</frase>
+      <frase>Ehehehehehe oggi Auriel non c'è, ci sono io...... Aurièl</frase>
+      <frase>A Roma ci sono i mostri o solo motorini?</frase>
+      <frase>Il compito della bacheca di oggi è troppo facile, ci metteremo un attimo!</frase>
+      <frase>Armi affilate e armatura lucidata, siamo pronti!</frase>
+      <frase>Abbiamo fatto tanto oggi, meritiamo un bel riposo</frase>
+      <frase>Un Odogaron e un Tigrex entrano in un caffè... Splash!</frase>
+      <frase>Pensi che dovrei tingermi il pelo? Ho voglia di cambiamento</frase>
+    </frasi_incoraggiamento>
+  </compagno_felyne>
+  <gradi_cacciatore>
+    <grado livello="1" pr_richiesti="0" rango="Basso Grado"><titolo>Recluta della Quinta Flotta</titolo></grado>
+    <grado livello="2" pr_richiesti="90" rango="Basso Grado"><titolo>Cacciatrice di Basso Grado</titolo></grado>
+    <grado livello="3" pr_richiesti="180" rango="Basso Grado"><titolo>Esploratrice della Foresta Antica</titolo></grado>
+    <grado livello="4" pr_richiesti="270" rango="Basso Grado"><titolo>Veterana delle Guglie</titolo></grado>
+    <grado livello="5" pr_richiesti="360" rango="Alto Grado"><titolo>Cacciatrice d'Élite</titolo></grado>
+    <grado livello="6" pr_richiesti="450" rango="Alto Grado"><titolo>Flagello dei Wyvern</titolo></grado>
+    <grado livello="7" pr_richiesti="540" rango="Alto Grado"><titolo>Sentinella del Nuovo Mondo</titolo></grado>
+    <grado livello="8" pr_richiesti="630" rango="Alto Grado"><titolo>Stella Zaffiro della Commissione</titolo></grado>
+    <grado livello="9" pr_richiesti="720" rango="Grado Maestro"><titolo>Cacciatrice di Draghi Anziani</titolo></grado>
+    <grado livello="10" pr_richiesti="810" rango="Grado Maestro"><titolo>Leggenda di Seliana</titolo></grado>
+    <grado livello="11" pr_richiesti="900" rango="Grado Maestro"><titolo>Custode dell'Eredità Wyvernian</titolo></grado>
+    <grado livello="12" pr_richiesti="999" rango="Grado Maestro"><titolo>Maestra Cacciatrice</titolo></grado>
+  </gradi_cacciatore>
+  <biomi>
+    <bioma id="B01" icona="🏕️" tema="prateria"><nome>Campo Base</nome><descrizione>La radura accogliente accanto all'avamposto di Astera.</descrizione></bioma>
+    <bioma id="B02" icona="🌿" tema="foresta"><nome>Foresta Antica</nome><descrizione>Alberi colossali, liane e radure ombrose ricche di vita.</descrizione></bioma>
+    <bioma id="B03" icona="🏜️" tema="deserto"><nome>Guglie Selvagge</nome><descrizione>Dune dorate, oasi termali e guglie rocciose.</descrizione></bioma>
+    <bioma id="B04" icona="🪸" tema="coralli"><nome>Altopiani Corallini</nome><descrizione>Barriere coralline terrestri e lagune cristalline tra le nuvole.</descrizione></bioma>
+    <bioma id="B05" icona="🦴" tema="valle"><nome>Valle Putrefatta</nome><descrizione>Caverne nebbiose illuminate da funghi bioluminescenti.</descrizione></bioma>
+    <bioma id="B06" icona="💎" tema="cristalli"><nome>Landa dei Cristalli</nome><descrizione>Grotte vulcaniche e giacimenti di cristalli di bioenergia.</descrizione></bioma>
+    <bioma id="B07" icona="❄️" tema="neve"><nome>Distese Brinose</nome><descrizione>Distese innevate e picchi ghiacciati attorno a Seliana.</descrizione></bioma>
+    <bioma id="B08" icona="🐉" tema="santuario"><nome>Santuario Antico</nome><descrizione>Il santuario sacro riservato ai Draghi Anziani leggendari.</descrizione></bioma>
+  </biomi>
+  <mostri_zoo>
+    <mostro id="M00" bioma="B01" grado_richiesto="0" costo="0"><nome>Poogie (Mascotte)</nome><immagine>mostri/00_Poogie.png</immagine><cibo_preferito>Mela della Mensa</cibo_preferito><descrizione>Il maialino portafortuna della Quinta Flotta! Ti accoglie scodinzolando ogni volta che entri nella Riserva.</descrizione></mostro>
+    <mostro id="M01" bioma="B07" grado_richiesto="2" costo="110"><nome>Banbaro</nome><immagine>mostri/01_Banbaro.png</immagine><cibo_preferito>Tronco Croccante</cibo_preferito><descrizione>Adora caricare la neve con le sue enormi corna e collezionare tronchi d'albero nel recinto.</descrizione></mostro>
+    <mostro id="M02" bioma="B04" grado_richiesto="9" costo="680"><nome>Namielle</nome><immagine>mostri/02_Namielle.png</immagine><cibo_preferito>Medusa Bioluminescente</cibo_preferito><descrizione>Illumina l'intero altopiano di notte con i suoi colori neon e crea pozzanghere dove sguazzare.</descrizione></mostro>
+    <mostro id="M03" bioma="B07" grado_richiesto="10" costo="780"><nome>Velkhana</nome><immagine>mostri/03_Velkhana.png</immagine><cibo_preferito>Cristallo di Brina</cibo_preferito><descrizione>Elegante e regale, scolpisce piccole statue di ghiaccio attorno alla sua piattaforma.</descrizione></mostro>
+    <mostro id="M04" bioma="B06" grado_richiesto="7" costo="480"><nome>Bazelgeuse</nome><immagine>mostri/04_Bazelgeuse.png</immagine><cibo_preferito>Pigna Esplosiva</cibo_preferito><descrizione>Sorvola il recinto ronzando allegro e lascia cadere squame scoppiettanti come fuochi d'artificio.</descrizione></mostro>
+    <mostro id="M05" bioma="B08" grado_richiesto="11" costo="880"><nome>Shara Ishvalda</nome><immagine>mostri/05_Shara Ishvalda.png</immagine><cibo_preferito>Sabbia Dorata</cibo_preferito><descrizione>Medita immobile con gli occhi socchiusi, facendo vibrare dolcemente le rocce attorno a sé.</descrizione></mostro>
+    <mostro id="M06" bioma="B08" grado_richiesto="10" costo="820"><nome>Xeno'jiiva</nome><immagine>mostri/06_Xenojiva.png</immagine><cibo_preferito>Gemma di Bioenergia</cibo_preferito><descrizione>Risplende di una luce azzurra traslucida e osserva il mondo con curiosità appena nato.</descrizione></mostro>
+    <mostro id="M07" bioma="B06" grado_richiesto="9" costo="720"><nome>Zorah Magdaros</nome><immagine>mostri/07_Zorah Magdaros.png</immagine><cibo_preferito>Magma Raffreddato</cibo_preferito><descrizione>Così grande e pacifico che il suo guscio sembra una piccola montagna calda su cui riposare.</descrizione></mostro>
+    <mostro id="M08" bioma="B05" grado_richiesto="5" costo="310"><nome>Odogaron</nome><immagine>mostri/08_Odogaron.png</immagine><cibo_preferito>Bistecca Speziata</cibo_preferito><descrizione>Scattante e fedelissimo, corre in tondo per il recinto appena sente l'odore della mensa.</descrizione></mostro>
+    <mostro id="M09" bioma="B06" grado_richiesto="1" costo="50"><nome>Dodogama</nome><immagine>mostri/09_Dodogama.png</immagine><cibo_preferito>Roccia Croccante</cibo_preferito><descrizione>Il beniamino della Commissione: sgranocchia pietre tutto il giorno e schiaccia pisolini con le guance piene.</descrizione></mostro>
+    <mostro id="M10" bioma="B01" grado_richiesto="1" costo="40"><nome>Gran Jagras</nome><immagine>mostri/10_Gran Jagras.png</immagine><cibo_preferito>Costata Felyne</cibo_preferito><descrizione>Ha una criniera dorata soffice e un appetito sempre insaziabile.</descrizione></mostro>
+    <mostro id="M11" bioma="B03" grado_richiesto="1" costo="65"><nome>Kulu-Ya-Ku</nome><immagine>mostri/11_Kulu Ya Ku.png</immagine><cibo_preferito>Uovo Dorato</cibo_preferito><descrizione>Stringe con orgoglio il suo sasso tondo preferito e lo mostra a chiunque passi vicino alla staccionata.</descrizione></mostro>
+    <mostro id="M12" bioma="B08" grado_richiesto="9" costo="700"><nome>Nergigante</nome><immagine>mostri/12_Nergigante.png</immagine><cibo_preferito>Cristallo Spinoso</cibo_preferito><descrizione>Fa la faccia feroce e arruffa gli aculei, ma in realtà adora farsi grattare dietro le corna.</descrizione></mostro>
+    <mostro id="M13" bioma="B02" grado_richiesto="1" costo="75"><nome>Pukei-Pukei</nome><immagine>mostri/13_Pukei Pukei.png</immagine><cibo_preferito>Bacca Sgranocchiata</cibo_preferito><descrizione>Gonfia la gola colorata e tira fuori la linguaccia buffa ogni volta che gli porti della frutta.</descrizione></mostro>
+    <mostro id="M14" bioma="B06" grado_richiesto="10" costo="800"><nome>Kulve Taroth</nome><immagine>mostri/14_Kulve Taroth.png</immagine><cibo_preferito>Pepita Scintillante</cibo_preferito><descrizione>Avvolta in un manto d'oro lucente, ama collezionare qualsiasi oggetto luccicante nella sua grotta.</descrizione></mostro>
+    <mostro id="M15" bioma="B02" grado_richiesto="4" costo="240"><nome>Anjanath</nome><immagine>mostri/15_Anjanath.png</immagine><cibo_preferito>Cosciotto Arrostito</cibo_preferito><descrizione>Starnutisce piccole scintille quando è emozionato e apre le vele dorsali per prendere il sole.</descrizione></mostro>
+    <mostro id="M16" bioma="B04" grado_richiesto="2" costo="120"><nome>Tzitzi-Ya-Ku</nome><immagine>mostri/16_Tzizi Ya Ku.png</immagine><cibo_preferito>Bacca Luminosa</cibo_preferito><descrizione>Il fotografo ufficiale dello zoo: apre le antenne e scatta un flash ogni volta che qualcuno passa.</descrizione></mostro>
+    <mostro id="M17" bioma="B04" grado_richiesto="3" costo="170"><nome>Paolumu</nome><immagine>mostri/17_Palumu.png</immagine><cibo_preferito>Nuvoletta di Cotone</cibo_preferito><descrizione>Gonfia il collare di pelo bianco e fluttuando nell'aria sembra un enorme peluche volante.</descrizione></mostro>
+    <mostro id="M18" bioma="B04" grado_richiesto="5" costo="330"><nome>Legiana</nome><immagine>mostri/18_Legiana.png</immagine><cibo_preferito>Pesce Argentato</cibo_preferito><descrizione>Emette richiami melodiosi mentre plana con grazia tra i coralli più alti dell'altopiano.</descrizione></mostro>
+    <mostro id="M19" bioma="B05" grado_richiesto="8" costo="600"><nome>Vaal Hazak</nome><immagine>mostri/19_Vaal Hazak.png</immagine><cibo_preferito>Fungo Fosforescente</cibo_preferito><descrizione>Avvolto in una nebbiolina misteriosa, è sorprendentemente calmo e ama la penombra silenziosa.</descrizione></mostro>
+    <mostro id="M20" bioma="B02" grado_richiesto="6" costo="400"><nome>Mizutsune</nome><immagine>mostri/20_Mitzuzune.png</immagine><cibo_preferito>Pesce di Fiume</cibo_preferito><descrizione>Gioca scivolando sulle sue bolle di sapone profumate, riempiendo il bosco di riflessi arcobaleno.</descrizione></mostro>
+    <mostro id="M21" bioma="B02" grado_richiesto="2" costo="130"><nome>Tobi-Kadachi</nome><immagine>mostri/21_Tobi Kadachi.png</immagine><cibo_preferito>Noce Elettrica</cibo_preferito><descrizione>Si arrampica sui rami più alti e strofina la coda soffice creando piccole scintille statiche.</descrizione></mostro>
+    <mostro id="M22" bioma="B03" grado_richiesto="6" costo="420"><nome>Seregios</nome><immagine>mostri/22_Seregios.png</immagine><cibo_preferito>Frutto del Deserto</cibo_preferito><descrizione>Arruffa le scaglie dorate come una pigna gigante quando vuole mettersi in mostra.</descrizione></mostro>
+    <mostro id="M23" bioma="B08" grado_richiesto="11" costo="920"><nome>Dalamadur</nome><immagine>mostri/23_Dalamadur.png</immagine><cibo_preferito>Meteora Stellare</cibo_preferito><descrizione>Un colosso serpentiforme che si attorciglia attorno alle cime del Santuario guardando le stelle.</descrizione></mostro>
+    <mostro id="M24" bioma="B08" grado_richiesto="9" costo="740"><nome>Shagaru Magala</nome><immagine>mostri/24_Shagaru Magala.png</immagine><cibo_preferito>Polline Dorato</cibo_preferito><descrizione>Dispiega le grandi ali luminose avvolgendo la radura in un'aura dorata e solenne.</descrizione></mostro>
+    <mostro id="M25" bioma="B05" grado_richiesto="7" costo="500"><nome>Gore Magala</nome><immagine>mostri/25_Gore Magala.png</immagine><cibo_preferito>Bacca d'Ombra</cibo_preferito><descrizione>Si avvolge nelle sue ali scure come un mantello misterioso e sbircia da sotto le corna.</descrizione></mostro>
+    <mostro id="M26" bioma="B06" grado_richiesto="6" costo="410"><nome>Brachydios</nome><immagine>mostri/26_Brachydios.png</immagine><cibo_preferito>Gelatina Verde</cibo_preferito><descrizione>Si allena tirando pugni leggeri ai massi del recinto con i suoi guantoni fosforescenti.</descrizione></mostro>
+    <mostro id="M27" bioma="B02" grado_richiesto="6" costo="430"><nome>Zinogre</nome><immagine>mostri/27_Zinogre.png</immagine><cibo_preferito>Insetto Tuono</cibo_preferito><descrizione>Ulula alla luna circondato dai suoi fedeli Insetti Tuono che gli illuminano la pelliccia.</descrizione></mostro>
+    <mostro id="M28" bioma="B03" grado_richiesto="6" costo="415"><nome>Glavenus</nome><immagine>mostri/28_Glavenus.png</immagine><cibo_preferito>Minerale Incandescente</cibo_preferito><descrizione>Affila con cura la sua coda a spadone facendo sprizzare scintille sul terreno roccioso.</descrizione></mostro>
+    <mostro id="M29" bioma="B08" grado_richiesto="11" costo="900"><nome>Alatreon</nome><immagine>mostri/29_Alatreon.png</immagine><cibo_preferito>Cristallo Elementale</cibo_preferito><descrizione>Padroneggia fuoco, ghiaccio e fulmini, cambiando umore e temperatura nella sua area.</descrizione></mostro>
+    <mostro id="M30" bioma="B02" grado_richiesto="1" costo="70"><nome>Arzuros</nome><immagine>mostri/30_Azorus.png</immagine><cibo_preferito>Miele Dorato</cibo_preferito><descrizione>Va matto per il miele della Foresta Antica e si siede pigramente a leccarsi le zampe.</descrizione></mostro>
+    <mostro id="M31" bioma="B07" grado_richiesto="2" costo="115"><nome>Lagombi</nome><immagine>mostri/31_Lagombi.png</immagine><cibo_preferito>Carota Ghiacciata</cibo_preferito><descrizione>Scivola a pancia in giù sul ghiaccio a tutta velocità muovendo le sue lunghe orecchie da coniglio.</descrizione></mostro>
+    <mostro id="M32" bioma="B04" grado_richiesto="6" costo="425"><nome>Lagiacrus</nome><immagine>mostri/32_Lagiacrus.png</immagine><cibo_preferito>Pesce Elettrico</cibo_preferito><descrizione>Signore delle acque cristalline, riposa sul bordo della laguna con le creste dorsali azzurre.</descrizione></mostro>
+    <mostro id="M33" bioma="B04" grado_richiesto="2" costo="125"><nome>Ludroth Reale</nome><immagine>mostri/33_Ludroth Reale.png</immagine><cibo_preferito>Spugna Succosa</cibo_preferito><descrizione>Si rotola nelle pozze d'acqua per mantenere sempre morbida e gonfia la sua criniera gialla.</descrizione></mostro>
+    <mostro id="M34" bioma="B03" grado_richiesto="2" costo="135"><nome>Qurupeco</nome><immagine>mostri/34_Qurupeco.png</immagine><cibo_preferito>Pesce Canterino</cibo_preferito><descrizione>Imita i versi di tutti gli altri mostri dello zoo per fare scherzi ai visitatori.</descrizione></mostro>
+    <mostro id="M35" bioma="B05" grado_richiesto="8" costo="580"><nome>Deviljho</nome><immagine>mostri/35_Deviljho.png</immagine><cibo_preferito>Bistecca Gigante</cibo_preferito><descrizione>Sempre affamato, passeggia con passo pesante sperando che qualcuno gli lanci uno spuntino.</descrizione></mostro>
+    <mostro id="M36" bioma="B07" grado_richiesto="6" costo="435"><nome>Tigrex</nome><immagine>mostri/36_TIgrex.png</immagine><cibo_preferito>Carne Essiccata</cibo_preferito><descrizione>Ruggisce a pieni polmoni per salutare la Cacciatrice e poi si stiracchia come un grosso gatto.</descrizione></mostro>
+    <mostro id="M37" bioma="B02" grado_richiesto="5" costo="340"><nome>Nargacuga</nome><immagine>mostri/37_Nargacuga.png</immagine><cibo_preferito>Pesce Fresco</cibo_preferito><descrizione>Nascosto tra le ombre dei cespugli, muove la coda piumata e fa le fusa quando lo accarezzi.</descrizione></mostro>
+    <mostro id="M38" bioma="B07" grado_richiesto="8" costo="620"><nome>Kushala Daora</nome><immagine>mostri/38_Kushala Daora.png</immagine><cibo_preferito>Minerale d'Acciaio</cibo_preferito><descrizione>La sua corazza metallica luccica al sole mentre crea leggere brezze fresche attorno a sé.</descrizione></mostro>
+    <mostro id="M39" bioma="B08" grado_richiesto="9" costo="690"><nome>Lunastra</nome><immagine>mostri/39_Lunastra.png</immagine><cibo_preferito>Fiamma Azzurra</cibo_preferito><descrizione>Maestosa imperatrice dalle fiamme blu, vigila sul Santuario accanto al suo compagno.</descrizione></mostro>
+    <mostro id="M40" bioma="B08" grado_richiesto="9" costo="690"><nome>Teostra</nome><immagine>mostri/40_Teostra.png</immagine><cibo_preferito>Polvere Scintillante</cibo_preferito><descrizione>Scuote la criniera fiammeggiante spargendo scintille dorate come coriandoli.</descrizione></mostro>
+    <mostro id="M41" bioma="B02" grado_richiesto="8" costo="610"><nome>Chameleos</nome><immagine>mostri/41_Chameleon.png</immagine><cibo_preferito>Fungo Invisibile</cibo_preferito><descrizione>Diventa trasparente per giocare a nascondino tra gli alberi e rubacchia gli snack con la lingua.</descrizione></mostro>
+    <mostro id="M42" bioma="B07" grado_richiesto="4" costo="250"><nome>Blangonga</nome><immagine>mostri/42_Blanconga.png</immagine><cibo_preferito>Palla di Neve</cibo_preferito><descrizione>Capobranco dalla folta pelliccia bianca, si diverte a lanciare palle di neve soffice.</descrizione></mostro>
+    <mostro id="M43" bioma="B02" grado_richiesto="3" costo="180"><nome>Congalala</nome><immagine>mostri/43_Congalala.png</immagine><cibo_preferito>Fungo Tartufo</cibo_preferito><descrizione>Si liscia con cura il ciuffo rosa sulla testa mentre cerca i funghi più profumati del bosco.</descrizione></mostro>
+    <mostro id="M44" bioma="B05" grado_richiesto="3" costo="190"><nome>Khezu</nome><immagine>mostri/44_Khezu.png</immagine><cibo_preferito>Bistecca Pallida</cibo_preferito><descrizione>Si appende a testa in giù sulle stalattiti della grotta emettendo buffi versetti elettrici.</descrizione></mostro>
+    <mostro id="M45" bioma="B04" grado_richiesto="4" costo="260"><nome>Plesioth</nome><immagine>mostri/45_Plesioth.png</immagine><cibo_preferito>Rana Pescatrice</cibo_preferito><descrizione>Spunta con la testa fuori dalla laguna osservando incuriosito tutto ciò che accade a riva.</descrizione></mostro>
+    <mostro id="M46" bioma="B03" grado_richiesto="5" costo="350"><nome>Diablos</nome><immagine>mostri/46_Diablos.png</immagine><cibo_preferito>Cactus Succoso</cibo_preferito><descrizione>Nonostante le enormi corna minacciose, è un pacifico erbivoro che adora sgranocchiare cactus.</descrizione></mostro>
+    <mostro id="M47" bioma="B06" grado_richiesto="5" costo="360"><nome>Gravios</nome><immagine>mostri/47_Gravios.png</immagine><cibo_preferito>Minerale Lavico</cibo_preferito><descrizione>Una fortezza vivente che sonnecchia vicino alle fumarole calde sbuffando nuvolette di vapore.</descrizione></mostro>
+    <mostro id="M48" bioma="B04" grado_richiesto="8" costo="640"><nome>Kirin</nome><immagine>mostri/48_Kirin.png</immagine><cibo_preferito>Erba del Tuono</cibo_preferito><descrizione>Galoppa leggero sulle nuvole dell'altopiano lasciando dietro di sé piccole saette argentate.</descrizione></mostro>
+    <mostro id="M49" bioma="B08" grado_richiesto="12" costo="999"><nome>Fatalis</nome><immagine>mostri/49_Fatalis.png</immagine><cibo_preferito>Gemma Leggendaria</cibo_preferito><descrizione>Il Drago Nero della leggenda: nella tua Riserva ha trovato finalmente pace e si lascia ammirare.</descrizione></mostro>
+    <mostro id="M50" bioma="B08" grado_richiesto="10" costo="840"><nome>Lao-Shan Lung</nome><immagine>mostri/50_Lao Shan Lung.png</immagine><cibo_preferito>Roccia Antica</cibo_preferito><descrizione>Un gigante gentile dal passo lento che attraversa il Santuario come una montagna vivente.</descrizione></mostro>
+    <mostro id="M51" bioma="B02" grado_richiesto="5" costo="345"><nome>Yian Garuga</nome><immagine>mostri/51_Yan Garuga.png</immagine><cibo_preferito>Insetto Amaro</cibo_preferito><descrizione>Un po' scorbutico ma intelligentissimo, arruffa le piume viola quando vuole attenzioni.</descrizione></mostro>
+    <mostro id="M52" bioma="B02" grado_richiesto="6" costo="440"><nome>Rathalos</nome><immagine>mostri/52_Rathalos.png</immagine><cibo_preferito>Carne alla Griglia</cibo_preferito><descrizione>Il Re dei Cieli sorvola la Foresta Antica prima di posarsi sul suo posatoio preferito.</descrizione></mostro>
+    <mostro id="M53" bioma="B03" grado_richiesto="4" costo="270"><nome>Rathian</nome><immagine>mostri/53_Rathian.png</immagine><cibo_preferito>Bacca Dorata</cibo_preferito><descrizione>La Regina della Terra pattuglia con fierezza le radure assicurandosi che tutto sia in ordine.</descrizione></mostro>
+    <mostro id="M54" bioma="B06" grado_richiesto="3" costo="185"><nome>Basarios</nome><immagine>mostri/54_Basarios.png</immagine><cibo_preferito>Pietra Pomice</cibo_preferito><descrizione>Si mimetizza perfettamente tra i massi del recinto fingendo di essere una semplice roccia.</descrizione></mostro>
+    <mostro id="M55" bioma="B05" grado_richiesto="2" costo="130"><nome>Gypceros</nome><immagine>mostri/55_Gipceros.png</immagine><cibo_preferito>Cristallo Lucido</cibo_preferito><descrizione>Fa il finto addormentato per attirare i visitatori e poi sbatte la cresta luminosa.</descrizione></mostro>
+    <mostro id="M56" bioma="B02" grado_richiesto="1" costo="80"><nome>Yian Kut-Ku</nome><immagine>mostri/56_YYan Kut Ku.png</immagine><cibo_preferito>Konchu Croccante</cibo_preferito><descrizione>Buffo ed espressivo, apre le grandi orecchie a ventaglio appena vede arrivare la Cacciatrice.</descrizione></mostro>
+    <mostro id="M57" bioma="B01" grado_richiesto="1" costo="60"><nome>Velocidrome</nome><immagine>mostri/57_Velocidorme.png</immagine><cibo_preferito>Bocconcino Felyne</cibo_preferito><descrizione>Agile e scattante con la sua cresta scarlatta, corre felice lungo il perimetro del Campo Base.</descrizione></mostro>
+    <mostro id="M58" bioma="B01" grado_richiesto="1" costo="70"><nome>Bulldrome</nome><immagine>mostri/58_Bulldrome.png</immagine><cibo_preferito>Tartufo di Bosco</cibo_preferito><descrizione>Una palla di pelo con grandi zanne che trotterella allegra nella radura principale.</descrizione></mostro>
+    <mostro id="M59" bioma="B06" grado_richiesto="9" costo="730"><nome>Rajang</nome><immagine>mostri/59_Rajang.png</immagine><cibo_preferito>Corno di Kirin</cibo_preferito><descrizione>Piccolo concentrato di energia pura: quando si emoziona il suo pelo diventa oro brillante.</descrizione></mostro>
+    <mostro id="M60" bioma="B06" grado_richiesto="4" costo="280"><nome>Uragaan</nome><immagine>mostri/60_Uragaan.png</immagine><cibo_preferito>Pepita di Lava</cibo_preferito><descrizione>Si appallottola come una ruota gigante e rotola contento lungo la pista rocciosa.</descrizione></mostro>
+    <mostro id="M61" bioma="B07" grado_richiesto="5" costo="355"><nome>Barioth</nome><immagine>mostri/61_Barioth.png</immagine><cibo_preferito>Pesce Artico</cibo_preferito><descrizione>Elegante wyvern dalle zanne d'avorio che balza agile da una roccia innevata all'altra.</descrizione></mostro>
+    <mostro id="M62" bioma="B05" grado_richiesto="4" costo="265"><nome>Radobaan</nome><immagine>mostri/62_Radobaan.png</immagine><cibo_preferito>Osso Fossile</cibo_preferito><descrizione>Ricoperto di ossa come un'armatura sonora, rotola facendo un allegro ticchettio.</descrizione></mostro>
+    <mostro id="M63" bioma="B05" grado_richiesto="3" costo="195"><nome>Gran Girros</nome><immagine>mostri/63_Gran Girros.png</immagine><cibo_preferito>Fungo Paralizzante</cibo_preferito><descrizione>Guida il suo piccolo branco tra le nebbie della Valle con il suo cappuccio da cobra.</descrizione></mostro>
+    <mostro id="M64" bioma="B03" grado_richiesto="3" costo="200"><nome>Jyuratodus</nome><immagine>mostri/64_Jyuratodus.png</immagine><cibo_preferito>Pesce di Fango</cibo_preferito><descrizione>Ama fare lunghi bagni di fango termale rilassandosi al sole delle Guglie Selvagge.</descrizione></mostro>
+  </mostri_zoo>
+  <missioni>
+    <missione id="Q01" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Il Banchetto dello Chef</titolo><mostro_target>Gran Jagras (Fame Vorace)</mostro_target><descrizione>Nessun cacciatore affronta le terre selvagge a stomaco vuoto. Lo Chef Felyne ordina di gustare uno spuntino speciale.</descrizione><obiettivo>Concediti una bevanda calda o uno spuntino preferito e gustalo con calma senza guardare lo schermo per 10 minuti.</obiettivo></missione>
+    <missione id="Q02" grado_richiesto="1" tag="Raccolta" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Erbario della Foresta Antica</titolo><mostro_target>Pukei-Pukei (Esplorazione)</mostro_target><descrizione>Gli studiosi della Commissione richiedono campioni visivi della flora locale durante gli spostamenti quotidiani.</descrizione><obiettivo>Scatta una foto a una pianta, un fiore o un dettaglio naturale insolito che incontri oggi.</obiettivo></missione>
+    <missione id="Q03" grado_richiesto="1" tag="Ricerca Ecologica" rango="Basso Grado" stelle="2" xp="4" monete="40"><titolo>Sulle Tracce degli Insetti Guida</titolo><mostro_target>Tobi-Kadachi (Curiosità)</mostro_target><descrizione>Una scia luminescente conduce verso mondi inesplorati di carta o pixel. Segui la traccia per aggiornare il Bestiario.</descrizione><obiettivo>Dedica almeno 20 minuti a leggere un libro, guardare un episodio di una serie TV o giocare a un videogioco.</obiettivo></missione>
+    <missione id="Q04" grado_richiesto="1" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="40"><titolo>Pattugliamento dei Confini</titolo><mostro_target>Kulu-Ya-Ku (Passo Svelto)</mostro_target><descrizione>L'aria aperta tempra lo spirito dei membri della Quinta Flotta. Percorri un sentiero anche breve lontano dalla tana.</descrizione><obiettivo>Fai una passeggiata di almeno 15 minuti all'aperto oppure cambia strada rispetto al solito percorso.</obiettivo></missione>
+    <missione id="Q05" grado_richiesto="1" tag="Ricerca Ecologica" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Il Canto del Corno da Caccia</titolo><mostro_target>Legiana (Armonia)</mostro_target><descrizione>Le melodie dei cacciatori infondono coraggio e scacciano la stanchezza.</descrizione><obiettivo>Ascolta per intero una canzone che amavi anni fa oppure scopri un brano nuovo e salvalo tra i preferiti.</obiettivo></missione>
+    <missione id="Q06" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Affilatura della Lama</titolo><mostro_target>Barroth (Ordine e Disciplina)</mostro_target><descrizione>Un'arma ben affilata non rimbalza mai sulle corazze più dure. Riordina l'equipaggiamento prima della prossima spedizione.</descrizione><obiettivo>Metti in ordine un piccolo angolo della stanza, della scrivania o dello zaino.</obiettivo></missione>
+    <missione id="Q07" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Pozione di Vigore</titolo><mostro_target>Jyuratodus (Idratazione)</mostro_target><descrizione>Nel deserto delle Guglie Selvagge la resistenza cala in fretta senza le giuste scorte nella borraccia.</descrizione><obiettivo>Assicurati di bere almeno un litro e mezzo d'acqua nel corso della giornata.</obiettivo></missione>
+    <missione id="Q08" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="40"><titolo>Rifugio del Palico</titolo><mostro_target>Paolumu (Sogni Soffici)</mostro_target><descrizione>Persino i cacciatori più instancabili devono tornare all'accampamento per recuperare la barra della stamina.</descrizione><obiettivo>Vai a dormire 30 minuti prima del solito oppure concediti un pisolino rigenerante.</obiettivo></missione>
+    <missione id="Q09" grado_richiesto="1" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="40"><titolo>Scaglie del Tramonto</titolo><mostro_target>Rathalos (Cieli Infuocati)</mostro_target><descrizione>Quando il sole cala sopra Astera, il cielo si tinge dei colori delle squame di un drago antico.</descrizione><obiettivo>Cattura in foto il cielo, una nuvola particolare o un gioco di luci incontrato durante la giornata.</obiettivo></missione>
+    <missione id="Q10" grado_richiesto="1" tag="Creatività" rango="Basso Grado" stelle="2" xp="4" monete="40"><titolo>Schizzo sul Taccuino del Cacciatore</titolo><mostro_target>Tzitzi-Ya-Ku (Ispirazione)</mostro_target><descrizione>Gli illustratori della Gilda documentano ogni creatura avvistata con rapidi tratti di carboncino.</descrizione><obiettivo>Disegna un piccolo scarabocchio o inventa un mostriciattolo su un foglio in 2 minuti.</obiettivo></missione>
+    <missione id="Q11" grado_richiesto="1" tag="Mensa Felyne" rango="Basso Grado" stelle="1" xp="4" monete="35"><titolo>Razione d'Emergenza</titolo><mostro_target>Dodogama (Golosità)</mostro_target><descrizione>Nelle profondità della Landa dei Cristalli serve energia immediata per mantenere alto il morale.</descrizione><obiettivo>Assaggia qualcosa di dolce o sfizioso che non mangi da un po' di tempo.</obiettivo></missione>
+    <missione id="Q12" grado_richiesto="1" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="45"><titolo>Pausa al Campo Base</titolo><mostro_target>Anjanath (Quietare la Furia)</mostro_target><descrizione>Lontano dal frastuono delle battaglie, il fuoco del campo base offre pace ai sensi.</descrizione><obiettivo>Stacca completamente dai social e dalle notifiche per almeno un'ora questa sera.</obiettivo></missione>
+    <missione id="Q13" grado_richiesto="2" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="45"><titolo>Miele della Foresta</titolo><mostro_target>Arzuros (Golosità)</mostro_target><descrizione>Arzuros ha segnalato un ottimo bottino dolce nei dintorni dell'avamposto.</descrizione><obiettivo>Fai una colazione o merenda particolarmente ricca con qualcosa che ti mette subito di buonumore.</obiettivo></missione>
+    <missione id="Q14" grado_richiesto="2" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="45"><titolo>Bagno Termale di Seliana</titolo><mostro_target>Ludroth Reale (Relax)</mostro_target><descrizione>Le sorgenti calde rigenerano i muscoli dopo una lunga settimana di esplorazioni.</descrizione><obiettivo>Concediti una doccia calda rilassante o una routine skincare curata senza alcuna fretta.</obiettivo></missione>
+    <missione id="Q15" grado_richiesto="2" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="50"><titolo>Volo del Paolumu</titolo><mostro_target>Paolumu (Leggerezza)</mostro_target><descrizione>Prendere una boccata d'aria fresca aiuta a schiarire i pensieri più pesanti.</descrizione><obiettivo>Esci sul balcone, al parco o in giardino per 10 minuti respirando profondamente lontano dal telefono.</obiettivo></missione>
+    <missione id="Q16" grado_richiesto="2" tag="Ricerca Ecologica" rango="Basso Grado" stelle="2" xp="4" monete="45"><titolo>Eco del Qurupeco</titolo><mostro_target>Qurupeco (Curiosità)</mostro_target><descrizione>Un richiamo curioso attira l'attenzione dei ricercatori verso nuove storie.</descrizione><obiettivo>Ascolta un episodio di un podcast, un audiolibro o guarda un video interessante su un tema nuovo.</obiettivo></missione>
+    <missione id="Q17" grado_richiesto="2" tag="Creatività" rango="Basso Grado" stelle="2" xp="4" monete="50"><titolo>Diario di Caccia</titolo><mostro_target>Poogie (Ricordi)</mostro_target><descrizione>Annotare le piccole vittorie quotidiane rende ogni cacciatrice più consapevole.</descrizione><obiettivo>Scrivi 3 cose belle o divertenti che ti sono successe negli ultimi giorni.</obiettivo></missione>
+    <missione id="Q18" grado_richiesto="3" tag="Raccolta" rango="Basso Grado" stelle="2" xp="4" monete="55"><titolo>Caccia ai Funghi Rari</titolo><mostro_target>Congalala (Esplorazione)</mostro_target><descrizione>Nel sottobosco della Foresta Antica si nascondono ingredienti sorprendenti.</descrizione><obiettivo>Aggiungi una verdura, un frutto o un ingrediente sano che non mangi spesso al tuo pasto di oggi.</obiettivo></missione>
+    <missione id="Q19" grado_richiesto="3" tag="Spedizione" rango="Basso Grado" stelle="2" xp="4" monete="55"><titolo>Sentiero delle Liane</titolo><mostro_target>Yian Kut-Ku (Agilità)</mostro_target><descrizione>Anche un piccolo cambiamento nella routine riattiva l'istinto dell'esploratrice.</descrizione><obiettivo>Fai almeno 5.000 passi oggi oppure scegli le scale al posto dell'ascensore.</obiettivo></missione>
+    <missione id="Q20" grado_richiesto="3" tag="Coccola" rango="Basso Grado" stelle="2" xp="4" monete="55"><titolo>Nido Morbido</titolo><mostro_target>Tobi-Kadachi (Riposo)</mostro_target><descrizione>Preparare la tana per la notte garantisce bonus difensivi al risveglio.</descrizione><obiettivo>Cambia le lenzuola, sistema i cuscini o profuma la stanza prima di andare a dormire.</obiettivo></missione>
+    <missione id="Q21" grado_richiesto="3" tag="Sfida Sociale" rango="Basso Grado" stelle="2" xp="4" monete="55"><titolo>Segnale di Fumo</titolo><mostro_target>Gypceros (Contatto)</mostro_target><descrizione>Un lampo luminoso avvisa gli alleati che stai pensando a loro.</descrizione><obiettivo>Manda un meme, una foto buffa o un vocale veloce a qualcuno per strappargli un sorriso.</obiettivo></missione>
+    <missione id="Q22" grado_richiesto="3" tag="Creatività" rango="Basso Grado" stelle="2" xp="5" monete="60"><titolo>Collezione di Minerali</titolo><mostro_target>Basarios (Pazienza)</mostro_target><descrizione>Liberare spazio digitale alleggerisce lo zaino quanto svuotare la cassa oggetti.</descrizione><obiettivo>Elimina almeno 20 foto inutili o screenshot vecchi dalla galleria del telefono.</obiettivo></missione>
+    <missione id="Q23" grado_richiesto="4" tag="Spedizione" rango="Basso Grado" stelle="3" xp="5" monete="65"><titolo>Traversata delle Dune</titolo><mostro_target>Diablos (Resistenza)</mostro_target><descrizione>Le Guglie Selvagge mettono alla prova la tenacia delle esploratici più esperte.</descrizione><obiettivo>Completa una commissione fuori casa o una faccenda pratica che rimandavi da qualche giorno.</obiettivo></missione>
+    <missione id="Q24" grado_richiesto="4" tag="Mensa Felyne" rango="Basso Grado" stelle="3" xp="5" monete="65"><titolo>Infuso delle Guglie</titolo><mostro_target>Rathian (Equilibrio)</mostro_target><descrizione>Una bevanda aromatica calma lo spirito dopo aver pattugliato il deserto.</descrizione><obiettivo>Prepara una tisana, un tè freddo o una bevanda speciale fatta in casa.</obiettivo></missione>
+    <missione id="Q25" grado_richiesto="4" tag="Coccola" rango="Basso Grado" stelle="3" xp="5" monete="65"><titolo>Scudo di Pietra</titolo><mostro_target>Uragaan (Protezione)</mostro_target><descrizione>Saper dire di no alle richieste superflue è la miglior difesa di ogni cacciatrice.</descrizione><obiettivo>Prenditi un'ora libera tutta per te senza sensi di colpa e senza impegni.</obiettivo></missione>
+    <missione id="Q26" grado_richiesto="4" tag="Ricerca Ecologica" rango="Basso Grado" stelle="3" xp="5" monete="65"><titolo>Avvistamento Acquatico</titolo><mostro_target>Plesioth (Osservazione)</mostro_target><descrizione>Lungo le rive si nascondono riflessi e dettagli che sfuggono a chi corre.</descrizione><obiettivo>Fermati 5 minuti a osservare l'acqua (un fiume, una fontana, il mare o la pioggia) senza fretta.</obiettivo></missione>
+    <missione id="Q27" grado_richiesto="4" tag="Creatività" rango="Basso Grado" stelle="3" xp="5" monete="70"><titolo>Armatura Lucida</titolo><mostro_target>Radobaan (Cura)</mostro_target><descrizione>Prendersi cura del proprio stile aumenta il carisma in tutto l'avamposto.</descrizione><obiettivo>Indossa un capo d'abbigliamento o un accessorio che ti fa sentire particolarmente bene oggi.</obiettivo></missione>
+    <missione id="Q28" grado_richiesto="5" tag="Caccia Grossa" rango="Alto Grado" stelle="3" xp="5" monete="75"><titolo>Abbattere il Drago della Procrastinazione</titolo><mostro_target>Nergigante (Sfida Mentale)</mostro_target><descrizione>Un Drago Anziano minaccia la tua serenità accumulando compiti in sospeso.</descrizione><obiettivo>Completa finalmente quella commissione, messaggio o compito importante che rimandi da giorni.</obiettivo></missione>
+    <missione id="Q29" grado_richiesto="5" tag="Spedizione" rango="Alto Grado" stelle="3" xp="5" monete="75"><titolo>Spedizione nelle Terre Selvagge</titolo><mostro_target>Odogaron (Esplorazione)</mostro_target><descrizione>Oltre i confini conosciuti della mappa si nascondono scorci mai cartografati prima d'ora.</descrizione><obiettivo>Visita un quartiere, un parco, una libreria o un locale in cui non sei mai stata.</obiettivo></missione>
+    <missione id="Q30" grado_richiesto="5" tag="Mensa Felyne" rango="Alto Grado" stelle="3" xp="5" monete="75"><titolo>L'Alchimista di Astera</titolo><mostro_target>Rathian (Maestria Culinaria)</mostro_target><descrizione>Combinare ingredienti sconosciuti nel calderone può generare potenti elisir dal sapore unico.</descrizione><obiettivo>Cucina o prepara da zero una ricetta nuova (anche semplice, come un dolce o una bevanda speciale).</obiettivo></missione>
+    <missione id="Q31" grado_richiesto="5" tag="Sfida Sociale" rango="Alto Grado" stelle="3" xp="5" monete="70"><titolo>Richiamo della Gilda</titolo><mostro_target>Zinogre (Legame del Branco)</mostro_target><descrizione>Nessun cacciatore è davvero solo quando può lanciare un razzo SOS ai propri compagni.</descrizione><obiettivo>Scrivi un messaggio inaspettato a un'amica o a qualcuno che non senti da tempo.</obiettivo></missione>
+    <missione id="Q32" grado_richiesto="5" tag="Raccolta" rango="Alto Grado" stelle="3" xp="5" monete="70"><titolo>Caccia al Tesoro Urbana</titolo><mostro_target>Barioth (Occhio Acuto)</mostro_target><descrizione>I ricercatori cercano frammenti cromatici sparsi tra le vie della città.</descrizione><obiettivo>Trova e fotografa 3 oggetti dello stesso colore durante una passeggiata.</obiettivo></missione>
+    <missione id="Q33" grado_richiesto="6" tag="Caccia Grossa" rango="Alto Grado" stelle="3" xp="5" monete="80"><titolo>Addestramento nell'Arena</titolo><mostro_target>Tigrex (Forza Bruta)</mostro_target><descrizione>Per schivare gli assalti dei wyvern più feroci servono riflessi pronti e muscoli sciolti.</descrizione><obiettivo>Fai una sessione di movimento, stretching, yoga o allenamento di almeno 20 minuti.</obiettivo></missione>
+    <missione id="Q34" grado_richiesto="6" tag="Creatività" rango="Alto Grado" stelle="3" xp="5" monete="75"><titolo>Forgiatura dell'Equipaggiamento</titolo><mostro_target>Glavenus (Arte della Forgia)</mostro_target><descrizione>Il fabbro della Gilda batte il ferro con pazienza per dare forma a nuove creazioni.</descrizione><obiettivo>Dedica almeno 30 minuti a un hobby manuale o creativo (disegno, bricolage, scrittura, musica).</obiettivo></missione>
+    <missione id="Q35" grado_richiesto="6" tag="Spedizione" rango="Alto Grado" stelle="3" xp="5" monete="75"><titolo>Mercante Ambulante</titolo><mostro_target>Banbaro (Curiosità)</mostro_target><descrizione>L'Argosy è appena attraccato al porto con mercanzie rare provenienti da terre lontane.</descrizione><obiettivo>Fai un giro tra bancarelle, mercatini, negozi dell'usato o fumetterie.</obiettivo></missione>
+    <missione id="Q36" grado_richiesto="6" tag="Sfida Sociale" rango="Alto Grado" stelle="3" xp="5" monete="80"><titolo>Sinergia del Branco</titolo><mostro_target>Nargacuga (Intesa Perfetta)</mostro_target><descrizione>Le cacce migliori nascono quando la squadra pianifica insieme la prossima mossa.</descrizione><obiettivo>Proponi o organizza un'uscita, una chiamata o una serata insieme.</obiettivo></missione>
+    <missione id="Q37" grado_richiesto="6" tag="Coccola" rango="Alto Grado" stelle="3" xp="5" monete="80"><titolo>Bolle di Sapone di Mizutsune</titolo><mostro_target>Mizutsune (Armonia)</mostro_target><descrizione>Le bolle profumate spazzano via ogni tensione accumulata durante la caccia.</descrizione><obiettivo>Concediti un trattamento di benessere (maschera viso, scrub, bagno caldo o massaggio).</obiettivo></missione>
+    <missione id="Q38" grado_richiesto="7" tag="Ricerca Ecologica" rango="Alto Grado" stelle="3" xp="5" monete="85"><titolo>Osservazione dei Wyvern Volanti</titolo><mostro_target>Bazelgeuse (Sguardo al Cielo)</mostro_target><descrizione>Dalle vette più alte dell'avamposto si possono ammirare le costellazioni del Nuovo Mondo.</descrizione><obiettivo>Fermati qualche minuto a guardare le stelle, la luna o il panorama da un punto alto.</obiettivo></missione>
+    <missione id="Q39" grado_richiesto="7" tag="Creatività" rango="Alto Grado" stelle="3" xp="5" monete="80"><titolo>Cronache dell'Archivista</titolo><mostro_target>Brachydios (Memoria Esplosiva)</mostro_target><descrizione>Ogni immagine custodita nella gilda racconta una storia che merita di essere trascritta.</descrizione><obiettivo>Scegli la foto più bella scattata nell'ultimo mese e raccontane il ricordo in due righe.</obiettivo></missione>
+    <missione id="Q40" grado_richiesto="7" tag="Coccola" rango="Alto Grado" stelle="3" xp="5" monete="85"><titolo>Scudo contro il Caos</titolo><mostro_target>Diablos (Difesa Totale)</mostro_target><descrizione>Alza lo scudo e respingi ogni fonte di stress per rigenerare completamente la salute.</descrizione><obiettivo>Dedica un'ora intera alla lettura tranquilla o alla tua serie preferita senza distrazioni.</obiettivo></missione>
+    <missione id="Q41" grado_richiesto="7" tag="Spedizione" rango="Alto Grado" stelle="4" xp="6" monete="90"><titolo>Caccia all'Alba</titolo><mostro_target>Rathalos (Puntualità)</mostro_target><descrizione>Chi si sveglia presto conquista i migliori materiali prima che gli altri arrivino.</descrizione><obiettivo>Svegliati un po' prima e goditi una mattina lenta con colazione calma e zero fretta.</obiettivo></missione>
+    <missione id="Q42" grado_richiesto="7" tag="Mensa Felyne" rango="Alto Grado" stelle="3" xp="5" monete="85"><titolo>Degustazione Esotica</titolo><mostro_target>Gore Magala (Scoperta)</mostro_target><descrizione>Assaggiare piatti provenienti da tradizioni lontane amplia gli orizzonti della Mensa.</descrizione><obiettivo>Ordina o cucina un piatto tipico di una cucina straniera che non mangi da tempo.</obiettivo></missione>
+    <missione id="Q43" grado_richiesto="8" tag="Caccia Grossa" rango="Alto Grado" stelle="4" xp="6" monete="95"><titolo>La Carica del Deviljho</titolo><mostro_target>Deviljho (Determinazione)</mostro_target><descrizione>Affrontare a testa alta una giornata impegnativa richiede grinta da vero cacciatore.</descrizione><obiettivo>Porta a termine un'attività impegnativa di studio, lavoro o organizzazione domestica.</obiettivo></missione>
+    <missione id="Q44" grado_richiesto="8" tag="Ricerca Ecologica" rango="Alto Grado" stelle="4" xp="6" monete="90"><titolo>Galoppo del Kirin</titolo><mostro_target>Kirin (Ispirazione)</mostro_target><descrizione>Un lampo improvviso illumina nuove idee e progetti futuri.</descrizione><obiettivo>Fai una lista di 5 posti che vorresti visitare o 5 esperienze che vorresti fare quest'anno.</obiettivo></missione>
+    <missione id="Q45" grado_richiesto="8" tag="Spedizione" rango="Alto Grado" stelle="4" xp="6" monete="95"><titolo>Venti di Kushala</titolo><mostro_target>Kushala Daora (Aria Nuova)</mostro_target><descrizione>Rinnovare l'ambiente attorno a sé porta subito una ventata di energia fresca.</descrizione><obiettivo>Riordina un cassetto, l'armadio o la libreria regalando o mettendo via ciò che non usi più.</obiettivo></missione>
+    <missione id="Q46" grado_richiesto="8" tag="Sfida Sociale" rango="Alto Grado" stelle="4" xp="6" monete="95"><titolo>Tè con Chameleos</titolo><mostro_target>Chameleos (Complicità)</mostro_target><descrizione>Anche nelle giornate piene, trovare tempo per una chiacchierata sincera ricarica lo spirito.</descrizione><obiettivo>Fai una telefonata o prendi un caffè/tè dal vivo con un'amica per aggiornarvi con calma.</obiettivo></missione>
+    <missione id="Q47" grado_richiesto="8" tag="Coccola" rango="Alto Grado" stelle="4" xp="6" monete="95"><titolo>Riposo nella Valle Silente</titolo><mostro_target>Vaal Hazak (Rigenerazione)</mostro_target><descrizione>Staccare la spina completamente permette al corpo di recuperare al 100%.</descrizione><obiettivo>Vai a dormire senza portare il telefono vicino al letto e concediti un riposo profondo.</obiettivo></missione>
+    <missione id="Q48" grado_richiesto="9" tag="Caccia Grossa" rango="Grado Maestro" stelle="4" xp="6" monete="110"><titolo>Ruggito del Nergigante</titolo><mostro_target>Nergigante (Coraggio)</mostro_target><descrizione>Solo chi ha raggiunto il Grado Maestro può affrontare i Draghi Anziani a testa alta.</descrizione><obiettivo>Affronta una conversazione, una telefonata o una decisione importante che stavi rimandando.</obiettivo></missione>
+    <missione id="Q49" grado_richiesto="9" tag="Sfida Sociale" rango="Grado Maestro" stelle="4" xp="6" monete="110"><titolo>Il Legame con il Drago Anziano</titolo><mostro_target>Teostra &amp; Lunastra (Alleanza)</mostro_target><descrizione>I legami più forti illuminano anche le terre più oscure con un gesto inatteso.</descrizione><obiettivo>Fai un gesto gentile o una piccola sorpresa inaspettata a una persona cara.</obiettivo></missione>
+    <missione id="Q50" grado_richiesto="9" tag="Spedizione" rango="Grado Maestro" stelle="4" xp="6" monete="115"><titolo>Attraversamento delle Guglie Coralline</titolo><mostro_target>Namielle (Sentieri Selvaggi)</mostro_target><descrizione>Scala i sentieri immersi nella natura fino a raggiungere la vetta.</descrizione><obiettivo>Percorri un sentiero nella natura, un trekking leggero o una lunga camminata al mare o in montagna.</obiettivo></missione>
+    <missione id="Q51" grado_richiesto="9" tag="Mensa Felyne" rango="Grado Maestro" stelle="4" xp="6" monete="115"><titolo>Furia Golosa del Rajang</titolo><mostro_target>Rajang (Energia)</mostro_target><descrizione>Un banchetto degno di un vero cacciatore di Grado Maestro.</descrizione><obiettivo>Prepara da zero un pranzo o una cena completa curando anche l'impiattamento.</obiettivo></missione>
+    <missione id="Q52" grado_richiesto="9" tag="Creatività" rango="Grado Maestro" stelle="4" xp="6" monete="115"><titolo>Luce dello Shagaru</titolo><mostro_target>Shagaru Magala (Espressione)</mostro_target><descrizione>Lascia brillare il tuo lato creativo senza preoccuparti del risultato.</descrizione><obiettivo>Scrivi, disegna, suona o crea qualcosa di originale dedicandoci almeno 45 minuti.</obiettivo></missione>
+    <missione id="Q53" grado_richiesto="10" tag="Spedizione" rango="Grado Maestro" stelle="4" xp="6" monete="120"><titolo>Grande Spedizione nel Nuovo Mondo</titolo><mostro_target>Velkhana (Orizzonti Lontani)</mostro_target><descrizione>Prepara lo zaino e salpa verso territori distanti dalle solite rotte quotidiane.</descrizione><obiettivo>Fai una gita fuori porta di mezza giornata o di una giornata intera.</obiettivo></missione>
+    <missione id="Q54" grado_richiesto="10" tag="Mensa Felyne" rango="Grado Maestro" stelle="4" xp="6" monete="120"><titolo>Banchetto Reale di Seliana</titolo><mostro_target>Kulve Taroth (Eleganza)</mostro_target><descrizione>Solo i cacciatori leggendari accedono alle portate più pregiate della mensa di Seliana.</descrizione><obiettivo>Cena in un ristorante mai provato prima oppure ordina il tuo piatto preferito in assoluto.</obiettivo></missione>
+    <missione id="Q55" grado_richiesto="10" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="125"><titolo>La Prova della Stella Zaffiro</titolo><mostro_target>Xeno'jiiva (Ignorare la Paura)</mostro_target><descrizione>Solo chi osa avventurarsi nell'ignoto merita di portare il titolo di Stella Zaffiro.</descrizione><obiettivo>Esci dalla tua zona di comfort provando un'attività o un'esperienza mai fatta prima.</obiettivo></missione>
+    <missione id="Q56" grado_richiesto="10" tag="Coccola" rango="Grado Maestro" stelle="4" xp="6" monete="120"><titolo>Silenzio nelle Terre dei Sogni</titolo><mostro_target>Lao-Shan Lung (Calma)</mostro_target><descrizione>Un ritiro totale dal mondo digitale per ritrovare l'equilibrio interiore.</descrizione><obiettivo>Trascorri un'intera mezza giornata offline, senza telefono né computer.</obiettivo></missione>
+    <missione id="Q57" grado_richiesto="10" tag="Raccolta" rango="Grado Maestro" stelle="4" xp="6" monete="120"><titolo>Tesoro della Kulve Taroth</titolo><mostro_target>Kulve Taroth (Gratificazione)</mostro_target><descrizione>Premiare i propri sforzi rende il percorso della caccia ancora più appagante.</descrizione><obiettivo>Fatti un piccolo regalo o concediti uno sfizio che desideravi da tempo.</obiettivo></missione>
+    <missione id="Q58" grado_richiesto="11" tag="Ricerca Ecologica" rango="Grado Maestro" stelle="4" xp="6" monete="130"><titolo>Sinfonia del Nuovo Mondo</titolo><mostro_target>Shara Ishvalda (Risonanza)</mostro_target><descrizione>Lasciati trasportare dalle vibrazioni dell'arte e della musica dal vivo.</descrizione><obiettivo>Assisti a un concerto, uno spettacolo teatrale, una mostra o un evento culturale dal vivo.</obiettivo></missione>
+    <missione id="Q59" grado_richiesto="11" tag="Creatività" rango="Grado Maestro" stelle="5" xp="7" monete="130"><titolo>Opera della Maestra Forgiatrice</titolo><mostro_target>Alatreon (Perfezione Elementale)</mostro_target><descrizione>Plasma una creazione degna di essere esposta nella sala trofei della Commissione.</descrizione><obiettivo>Completa un progetto personale o creativo dall'inizio alla fine e celebralo.</obiettivo></missione>
+    <missione id="Q60" grado_richiesto="11" tag="Spedizione" rango="Grado Maestro" stelle="5" xp="7" monete="130"><titolo>Sotto il Cielo del Dalamadur</titolo><mostro_target>Dalamadur (Meraviglia)</mostro_target><descrizione>Ammirare l'immensità del cielo mette ogni preoccupazione nella giusta prospettiva.</descrizione><obiettivo>Organizza un'uscita serale per guardare il tramonto o il cielo stellato lontano dalle luci.</obiettivo></missione>
+    <missione id="Q61" grado_richiesto="11" tag="Sfida Sociale" rango="Grado Maestro" stelle="4" xp="6" monete="125"><titolo>Convivio della Quinta Flotta</titolo><mostro_target>Zorah Magdaros (Uniti)</mostro_target><descrizione>Le storie più belle nascono attorno a un tavolo condiviso con le persone giuste.</descrizione><obiettivo>Organizza una cena, un aperitivo o un pomeriggio di giochi insieme agli amici.</obiettivo></missione>
+    <missione id="Q62" grado_richiesto="11" tag="Coccola" rango="Grado Maestro" stelle="4" xp="6" monete="130"><titolo>Equilibrio Elementale</titolo><mostro_target>Alatreon (Armonia)</mostro_target><descrizione>Un'intera giornata costruita solo attorno a ciò che ti fa stare bene.</descrizione><obiettivo>Pianifica e vivi una giornata libera seguendo solo i tuoi ritmi e i tuoi desideri.</obiettivo></missione>
+    <missione id="Q63" grado_richiesto="12" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="150"><titolo>L'Assedio del Fatalis</titolo><mostro_target>Fatalis (Drago Nero)</mostro_target><descrizione>La prova suprema della Commissione: un'impresa impegnativa che richiede tutta la tua determinazione.</descrizione><obiettivo>Affronta e chiudi una grande sfida personale, un esame, un progetto o un ostacolo importante.</obiettivo></missione>
+    <missione id="Q64" grado_richiesto="12" tag="Caccia Grossa" rango="Grado Maestro" stelle="5" xp="7" monete="150"><titolo>La Leggenda della Quinta Flotta</titolo><mostro_target>Zorah Magdaros (Nuovi Orizzonti)</mostro_target><descrizione>Guarda indietro a tutte le cacce vinte e traccia la rotta per la prossima grande avventura.</descrizione><obiettivo>Scrivi una pagina di bilancio dei traguardi raggiunti quest'anno e scegli il prossimo grande obiettivo.</obiettivo></missione>
+    <missione id="Q65" grado_richiesto="12" tag="Spedizione" rango="Grado Maestro" stelle="5" xp="7" monete="145"><titolo>Orizzonte della Maestra Cacciatrice</titolo><mostro_target>Fatalis (Libertà)</mostro_target><descrizione>Nessun confine può fermare chi ha conquistato il grado più alto della Gilda.</descrizione><obiettivo>Pianifica un viaggio, un weekend fuori o un'avventura speciale per i prossimi mesi.</obiettivo></missione>
+    <missione id="Q66" grado_richiesto="12" tag="Sfida Sociale" rango="Grado Maestro" stelle="5" xp="7" monete="145"><titolo>Celebrazione ad Astera</titolo><mostro_target>Poogie &amp; la Gilda (Festa)</mostro_target><descrizione>Tutto l'avamposto festeggia la tua promozione a Maestra Cacciatrice!</descrizione><obiettivo>Festeggia i tuoi traguardi concedendoti una serata speciale con chi vuoi bene.</obiettivo></missione>
+    <missione id="Q67" grado_richiesto="12" tag="Creatività" rango="Grado Maestro" stelle="5" xp="7" monete="150"><titolo>Capsula del Tempo della Gilda</titolo><mostro_target>Fatalis (Eredità)</mostro_target><descrizione>Lascia un messaggio alla te stessa del futuro prima di iniziare la prossima spedizione.</descrizione><obiettivo>Scrivi una lettera alla te stessa da rileggere tra un anno con i tuoi sogni e propositi.</obiettivo></missione>
+  </missioni>
+</commissione_gilda>
+  </script>
+
+  <script>
+    /* =========================================================================
+       STATO GLOBALE & DATI PARSATI DALL'XML
+       ========================================================================= */
+    const STORAGE_KEY = 'astera_commissione_save_v3';
+
+    let guildData = {
+      config: {},
+      palico: { nome: 'Auriel', frasi: [] },
+      gradi: [],
+      biomi: [],
+      mostri: [],
+      missioni: []
+    };
+
+    let state = {
+      hunterName: 'Cacciatrice',
+      zenny: 0,
+      pr: 0,
+      ownedMonsters: ['M00'], // Parte solo con Poogie!
+      petCounts: {},
+      dailyDate: '',
+      dailyQuestIds: [],
+      completedTodayIds: [],
+      recentCompletedIds: [], // Filtro anti-ripetizione ultime 14 taglie
+      totalCompleted: 0,
+      history: [],
+      selectedBiome: 'ALL'
+    };
+
+    let currentQuoteIndex = 0;
+
+    /* =========================================================================
+       CARICAMENTO & PARSING XML
+       ========================================================================= */
+    async function initApp() {
+      loadState();
+      let xmlText = '';
+      try {
+        const res = await fetch('testi_gilda_monster_hunter.xml', { cache: 'no-store' });
+        if (res.ok) {
+          xmlText = await res.text();
+        } else {
+          throw new Error('XML esterno non trovato, uso fallback');
+        }
+      } catch (e) {
+        xmlText = document.getElementById('fallback-xml').textContent.trim();
+      }
+
+      parseGuildXML(xmlText);
+      ensureDailyQuests();
+      pickRandomAurielQuote(true);
+      renderAll();
+    }
+
+    function parseGuildXML(xmlStr) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlStr, 'application/xml');
+
+      const getText = (parent, tag, def = '') => {
+        const el = parent ? parent.querySelector(tag) : null;
+        return el ? el.textContent.trim() : def;
+      };
+
+      // Config
+      const cfg = doc.querySelector('configurazione');
+      guildData.config = {
+        titolo: getText(cfg, 'titolo_app', 'Bacheca della Commissione'),
+        sottotitolo: getText(cfg, 'sottotitolo_villaggio', 'Avamposto di Astera • Riserva Ecologica'),
+        defaultName: getText(cfg, 'nome_cacciatrice_default', 'Cacciatrice'),
+        valutaSimbolo: getText(cfg, 'valuta_simbolo', 'z'),
+        xpSimbolo: getText(cfg, 'xp_simbolo', 'PR'),
+        timbro: getText(cfg, 'timbro_completamento', 'QUEST CLEAR!')
+      };
+
+      if (!state.hunterName || state.hunterName === 'Cacciatrice') {
+        state.hunterName = guildData.config.defaultName;
+      }
+
+      // Palico Auriel
+      const pal = doc.querySelector('compagno_felyne');
+      guildData.palico.nome = getText(pal, 'nome', 'Auriel');
+      guildData.palico.frasi = Array.from(doc.querySelectorAll('frasi_incoraggiamento > frase'))
+        .map(f => f.textContent.trim())
+        .filter(Boolean);
+
+      // Gradi Cacciatore
+      guildData.gradi = Array.from(doc.querySelectorAll('gradi_cacciatore > grado')).map(g => ({
+        livello: parseInt(g.getAttribute('livello'), 10),
+        prRichiesti: parseInt(g.getAttribute('pr_richiesti'), 10),
+        rango: g.getAttribute('rango') || 'Basso Grado',
+        titolo: getText(g, 'titolo')
+      })).sort((a, b) => a.livello - b.livello);
+
+      // Biomi
+      guildData.biomi = Array.from(doc.querySelectorAll('biomi > bioma')).map(b => ({
+        id: b.getAttribute('id'),
+        icona: b.getAttribute('icona') || '🌿',
+        tema: b.getAttribute('tema') || 'prateria',
+        nome: getText(b, 'nome'),
+        descrizione: getText(b, 'descrizione')
+      }));
+
+      // Mostri Zoo
+      guildData.mostri = Array.from(doc.querySelectorAll('mostri_zoo > mostro')).map(m => ({
+        id: m.getAttribute('id'),
+        bioma: m.getAttribute('bioma'),
+        gradoRichiesto: parseInt(m.getAttribute('grado_richiesto'), 10),
+        costo: parseInt(m.getAttribute('costo'), 10),
+        nome: getText(m, 'nome'),
+        immagine: getText(m, 'immagine'),
+        cibo: getText(m, 'cibo_preferito'),
+        descrizione: getText(m, 'descrizione')
+      }));
+
+      // Missioni
+      guildData.missioni = Array.from(doc.querySelectorAll('missioni > missione')).map(q => ({
+        id: q.getAttribute('id'),
+        gradoRichiesto: parseInt(q.getAttribute('grado_richiesto') || '1', 10),
+        tag: q.getAttribute('tag') || 'Taglia',
+        rango: q.getAttribute('rango') || 'Basso Grado',
+        stelle: parseInt(q.getAttribute('stelle') || '1', 10),
+        xp: parseInt(q.getAttribute('xp') || '4', 10),
+        monete: parseInt(q.getAttribute('monete') || '35', 10),
+        titolo: getText(q, 'titolo'),
+        target: getText(q, 'mostro_target'),
+        descrizione: getText(q, 'descrizione'),
+        obiettivo: getText(q, 'obiettivo')
+      }));
+    }
+
+    /* =========================================================================
+       SALVATAGGIO LOCALE
+       ========================================================================= */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.ownedMonsters) || !state.ownedMonsters.includes('M00')) {
+            state.ownedMonsters = ['M00', ...(state.ownedMonsters || [])];
+          }
+        }
+      } catch (e) {
+        console.warn('Errore lettura salvataggio', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Errore salvataggio', e);
+      }
+    }
+
+    /* =========================================================================
+       LOGICA GRADO CACCIATORE & PROGRESSIONE
+       ========================================================================= */
+    function getCurrentGradeInfo() {
+      let current = guildData.gradi[0] || { livello: 1, prRichiesti: 0, rango: 'Basso Grado', titolo: 'Recluta' };
+      let next = null;
+
+      for (let i = 0; i < guildData.gradi.length; i++) {
+        if (state.pr >= guildData.gradi[i].prRichiesti) {
+          current = guildData.gradi[i];
+          next = guildData.gradi[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    /* =========================================================================
+       GENERAZIONE TAGLIE DEL GIORNO (SBLOCCO PER GC + ANTI-RIPETIZIONE)
+       ========================================================================= */
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function ensureDailyQuests() {
+      const today = getTodayKey();
+      if (state.dailyDate !== today || !state.dailyQuestIds || state.dailyQuestIds.length === 0) {
+        state.dailyDate = today;
+        state.completedTodayIds = [];
+        generateThreeQuests();
+        saveState();
+      }
+    }
+
+    function generateThreeQuests() {
+      const { current } = getCurrentGradeInfo();
+      const gc = current.livello;
+
+      // Tutte le missioni sbloccate fino al Grado Cacciatore attuale
+      const unlocked = guildData.missioni.filter(m => m.gradoRichiesto <= gc);
+
+      // Escludi le ultime 14 completate per evitare ripetizioni ravvicinate
+      let pool = unlocked.filter(m => !state.recentCompletedIds.includes(m.id));
+      if (pool.length < 3) {
+        pool = [...unlocked];
+      }
+
+      // Dai priorità alle missioni appena sbloccate nel grado corrente non ancora completate di recente
+      const brandNewForGrade = pool.filter(m => m.gradoRichiesto === gc);
+      const others = pool.filter(m => m.gradoRichiesto < gc);
+
+      const shuffle = arr => arr.sort(() => Math.random() - 0.5);
+      const chosen = [];
+
+      // Inserisci fino a 2 taglie nuove del GC attuale + resto dal pool generale (con tag diversi se possibile)
+      const candidates = [...shuffle(brandNewForGrade), ...shuffle(others)];
+
+      for (const q of candidates) {
+        if (chosen.length >= 3) break;
+        if (!chosen.some(c => c.id === q.id)) {
+          // Cerca di variare la categoria (tag) tra le 3 carte del giorno
+          if (chosen.length < 2 && chosen.some(c => c.tag === q.tag) && candidates.length > 5) {
+            continue;
+          }
+          chosen.push(q);
+        }
+      }
+
+      // Fallback se ne mancano
+      for (const q of candidates) {
+        if (chosen.length >= 3) break;
+        if (!chosen.some(c => c.id === q.id)) chosen.push(q);
+      }
+
+      state.dailyQuestIds = chosen.map(q => q.id);
+    }
+
+    function rerollDailyQuests() {
+      const uncompleted = state.dailyQuestIds.filter(id => !state.completedTodayIds.includes(id));
+      if (uncompleted.length === 0) {
+        showToast('Hai già completato tutte le taglie di oggi, Cacciatrice!');
+        return;
+      }
+      // Aggiungi temporaneamente le attuali non completate per pescarne di diverse
+      const prevIds = [...state.dailyQuestIds];
+      const { current } = getCurrentGradeInfo();
+      const unlocked = guildData.missioni.filter(m => m.gradoRichiesto <= current.livello);
+      let pool = unlocked.filter(m => !prevIds.includes(m.id) && !state.recentCompletedIds.includes(m.id));
+      if (pool.length < uncompleted.length) {
+        pool = unlocked.filter(m => !state.completedTodayIds.includes(m.id));
+      }
+      pool.sort(() => Math.random() - 0.5);
+
+      const newIds = [...state.completedTodayIds];
+      for (const q of pool) {
+        if (newIds.length >= 3) break;
+        if (!newIds.includes(q.id)) newIds.push(q.id);
+      }
+      state.dailyQuestIds = newIds;
+      saveState();
+      renderDailyQuests();
+      showToast('🔄 Nuove taglie affisse in bacheca!');
+    }
+
+    function completeQuest(questId) {
+      if (state.completedTodayIds.includes(questId)) return;
+      const quest = guildData.missioni.find(q => q.id === questId);
+      if (!quest) return;
+
+      const beforeGrade = getCurrentGradeInfo().current.livello;
+
+      state.completedTodayIds.push(questId);
+      state.recentCompletedIds.push(questId);
+      if (state.recentCompletedIds.length > 14) {
+        state.recentCompletedIds.shift();
+      }
+
+      state.zenny += quest.monete;
+      state.pr += quest.xp;
+      state.totalCompleted += 1;
+
+      state.history.unshift({
+        titolo: quest.titolo,
+        tag: quest.tag,
+        xp: quest.xp,
+        monete: quest.monete,
+        data: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' })
+      });
+      if (state.history.length > 30) state.history.pop();
+
+      const afterInfo = getCurrentGradeInfo();
+      const afterGrade = afterInfo.current.livello;
+
+      saveState();
+      renderAll();
+
+      if (afterGrade > beforeGrade) {
+        showToast(`🎉 PROMOZIONE! Sei salita a GC ${afterGrade}: ${afterInfo.current.titolo}! Nuove taglie e mostri sbloccati!`);
+      } else {
+        showToast(`⚔️ ${guildData.config.timbro} +${quest.monete}${guildData.config.valutaSimbolo} • +${quest.xp} ${guildData.config.xpSimbolo}`);
+      }
+    }
+
+    /* =========================================================================
+       AURIEL (PALICO) INTERACTION
+       ========================================================================= */
+    function pickRandomAurielQuote(initial = false) {
+      const list = guildData.palico.frasi;
+      if (!list.length) return;
+      if (initial) {
+        currentQuoteIndex = Math.floor(Math.random() * list.length);
+      } else {
+        currentQuoteIndex = (currentQuoteIndex + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+      }
+      document.getElementById('palicoQuote').textContent = `“${list[currentQuoteIndex]}”`;
+    }
+
+    function nextAurielQuote() {
+      pickRandomAurielQuote(false);
+    }
+
+    /* =========================================================================
+       ZOO / RISERVA ECOLOGICA & ADOZIONE MOSTRI
+       ========================================================================= */
+    function adoptMonster(monsterId, e) {
+      if (e) e.stopPropagation();
+      const m = guildData.mostri.find(x => x.id === monsterId);
+      if (!m) return;
+
+      const gc = getCurrentGradeInfo().current.livello;
+      if (state.ownedMonsters.includes(m.id)) return;
+      if (gc < m.gradoRichiesto) {
+        showToast(`🔒 Richiede Grado Cacciatore GC ${m.gradoRichiesto}!`);
+        return;
+      }
+      if (state.zenny < m.costo) {
+        showToast(`💰 Servono ${m.costo}${guildData.config.valutaSimbolo} per accogliere ${m.nome}!`);
+        return;
+      }
+
+      state.zenny -= m.costo;
+      state.ownedMonsters.push(m.id);
+      state.petCounts[m.id] = 1;
+      saveState();
+      renderAll();
+      closeMonsterModal();
+      showToast(`🐾 ${m.nome} è arrivato nella Riserva Ecologica!`);
+    }
+
+    function petMonster(monsterId, e) {
+      if (e) e.stopPropagation();
+      const m = guildData.mostri.find(x => x.id === monsterId);
+      if (!m) return;
+      state.petCounts[m.id] = (state.petCounts[m.id] || 0) + 1;
+      saveState();
+      renderZoo();
+      showToast(`❤️ Hai coccolato ${m.nome} con ${m.cibo}! (Affetto: ${state.petCounts[m.id]})`);
+    }
+
+    /* =========================================================================
+       RENDERING UI
+       ========================================================================= */
+    function renderAll() {
+      renderHeader();
+      renderDailyQuests();
+      renderZoo();
+      renderBestiary();
+      renderProfile();
+    }
+
+    function renderHeader() {
+      document.getElementById('appTitle').textContent = guildData.config.titolo;
+      document.getElementById('appSubtitle').textContent = guildData.config.sottotitolo;
+      document.getElementById('palicoName').textContent = `🐾 ${guildData.palico.nome}`;
+
+      const zSym = guildData.config.valutaSimbolo;
+      const prSym = guildData.config.xpSimbolo;
+      document.getElementById('zennyDisplay').textContent = `${state.zenny}${zSym}`;
+      document.getElementById('prDisplay').textContent = `${state.pr} ${prSym}`;
+
+      const { current, next } = getCurrentGradeInfo();
+      const badge = document.getElementById('gcBadge');
+      badge.textContent = `GC ${current.livello}`;
+      badge.className = 'gc-badge ' + (current.rango === 'Grado Maestro' ? 'maestro' : current.rango === 'Alto Grado' ? 'alto' : '');
+
+      document.getElementById('gcTitle').textContent = current.titolo;
+
+      if (next) {
+        const span = next.prRichiesti - current.prRichiesti;
+        const prog = state.pr - current.prRichiesti;
+        const pct = Math.min(100, Math.max(0, (prog / span) * 100));
+        document.getElementById('prNextLabel').textContent = `${state.pr} / ${next.prRichiesti} ${prSym}`;
+        document.getElementById('xpBarFill').style.width = `${pct}%`;
+      } else {
+        document.getElementById('prNextLabel').textContent = `MAX (${state.pr} ${prSym})`;
+        document.getElementById('xpBarFill').style.width = '100%';
+      }
+    }
+
+    function renderDailyQuests() {
+      const container = document.getElementById('dailyQuestList');
+      const { current } = getCurrentGradeInfo();
+      const zSym = guildData.config.valutaSimbolo;
+      const prSym = guildData.config.xpSimbolo;
+
+      const quests = state.dailyQuestIds
+        .map(id => guildData.missioni.find(m => m.id === id))
+        .filter(Boolean);
+
+      container.innerHTML = quests.map(q => {
+        const isDone = state.completedTodayIds.includes(q.id);
+        const stars = '★'.repeat(q.stelle);
+        const isNewForGc = q.gradoRichiesto === current.livello && current.livello > 1;
+
+        return `
+          <article class="quest-card ${isDone ? 'completed' : ''}">
+            <div class="quest-top-meta">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="quest-tag">${q.tag}</span>
+                ${isNewForGc ? `<span class="quest-new-badge">NUOVA GC ${q.gradoRichiesto}</span>` : ''}
+              </div>
+              <span class="quest-stars">${stars}</span>
+            </div>
+            <h3 class="quest-title">${q.titolo}</h3>
+            <div class="quest-target">🎯 Bersaglio: ${q.target}</div>
+            <p class="quest-desc">${q.descrizione}</p>
+            <div class="quest-obj-box">📋 ${q.obiettivo}</div>
+            <div class="quest-footer">
+              <div class="quest-rewards">
+                <span class="rew-z">💰 +${q.monete}${zSym}</span>
+                <span class="rew-pr">📘 +${q.xp} ${prSym}</span>
+              </div>
+              ${isDone
+                ? `<span class="stamp-clear">${guildData.config.timbro}</span>`
+                : `<button class="btn-complete" onclick="completeQuest('${q.id}')">Completa Taglia</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectBiome(biomeId) {
+      state.selectedBiome = biomeId;
+      renderZoo();
+    }
+
+    function renderZoo() {
+      const gc = getCurrentGradeInfo().current.livello;
+      const zSym = guildData.config.valutaSimbolo;
+
+      document.getElementById('zooCountBadge').textContent = `${state.ownedMonsters.length} / ${guildData.mostri.length} Ospiti`;
+
+      // Biome Chips
+      const filterBar = document.getElementById('biomeFilterBar');
+      const allChip = `<button class="biome-chip ${state.selectedBiome === 'ALL' ? 'active' : ''}" onclick="selectBiome('ALL')">🌍 Tutti (${state.ownedMonsters.length}/${guildData.mostri.length})</button>`;
+      const biomeChips = guildData.biomi.map(b => {
+        const bMonsters = guildData.mostri.filter(m => m.bioma === b.id);
+        const ownedInBiome = bMonsters.filter(m => state.ownedMonsters.includes(m.id)).length;
+        return `<button class="biome-chip ${state.selectedBiome === b.id ? 'active' : ''}" onclick="selectBiome('${b.id}')">${b.icona} ${b.nome} (${ownedInBiome}/${bMonsters.length})</button>`;
+      }).join('');
+      filterBar.innerHTML = allChip + biomeChips;
+
+      // Biome Banner
+      const banner = document.getElementById('biomeBanner');
+      if (state.selectedBiome === 'ALL') {
+        banner.innerHTML = `
+          <div>
+            <h3>🌍 Riserva Ecologica Completa</h3>
+            <p>Accogli nuovi esemplari spendendo gli Zenny guadagnati dalle taglie!</p>
+          </div>
+        `;
+      } else {
+        const b = guildData.biomi.find(x => x.id === state.selectedBiome);
+        banner.innerHTML = `
+          <div>
+            <h3>${b.icona} ${b.nome}</h3>
+            <p>${b.descrizione}</p>
+          </div>
+        `;
+      }
+
+      // Filter & sort: owned first, then unlockable by GC, then locked
+      let list = state.selectedBiome === 'ALL'
+        ? [...guildData.mostri]
+        : guildData.mostri.filter(m => m.bioma === state.selectedBiome);
+
+      list.sort((a, b) => {
+        const aOwned = state.ownedMonsters.includes(a.id) ? 0 : 1;
+        const bOwned = state.ownedMonsters.includes(b.id) ? 0 : 1;
+        if (aOwned !== bOwned) return aOwned - bOwned;
+        return a.gradoRichiesto - b.gradoRichiesto || a.costo - b.costo;
+      });
+
+      const grid = document.getElementById('zooMonsterGrid');
+      grid.innerHTML = list.map(m => {
+        const isOwned = state.ownedMonsters.includes(m.id);
+        const isUnlocked = gc >= m.gradoRichiesto;
+        const canAfford = state.zenny >= m.costo;
+        const biome = guildData.biomi.find(b => b.id === m.bioma);
+        const hearts = state.petCounts[m.id] || 0;
+
+        let actionHtml = '';
+        if (isOwned) {
+          actionHtml = `<button class="btn-pet" onclick="petMonster('${m.id}', event)">🍎 Dai ${m.cibo}</button>`;
+        } else if (!isUnlocked) {
+          actionHtml = `<button class="btn-adopt" disabled>🔒 Sblocca a GC ${m.gradoRichiesto}</button>`;
+        } else {
+          actionHtml = `<button class="btn-adopt" ${canAfford ? '' : 'disabled'} onclick="adoptMonster('${m.id}', event)">✨ Accogli (${m.costo}${zSym})</button>`;
+        }
+
+        return `
+          <div class="monster-card ${!isUnlocked && !isOwned ? 'locked' : ''}" onclick="openMonsterModal('${m.id}')">
+            <span class="monster-gc-tag">${m.gradoRichiesto === 0 ? 'Mascotte' : 'GC ' + m.gradoRichiesto}</span>
+            ${isOwned ? `<span class="monster-heart">❤️ ${hearts}</span>` : ''}
+            <div class="monster-img-box">
+              <img src="${m.immagine}" alt="${m.nome}" loading="lazy" />
+            </div>
+            <div class="monster-name">${isUnlocked || isOwned ? m.nome : '???'}</div>
+            <div class="monster-sub">${biome ? biome.icona + ' ' + biome.nome : ''}</div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBestiary() {
+      const gc = getCurrentGradeInfo().current.livello;
+      const discoveredCount = guildData.mostri.filter(m => gc >= m.gradoRichiesto || state.ownedMonsters.includes(m.id)).length;
+      document.getElementById('bestiaryBadge').textContent = `${discoveredCount} / ${guildData.mostri.length} Scoperti`;
+
+      const sorted = [...guildData.mostri].sort((a, b) => a.gradoRichiesto - b.gradoRichiesto || a.id.localeCompare(b.id));
+      const grid = document.getElementById('bestiaryGrid');
+
+      grid.innerHTML = sorted.map(m => {
+        const isOwned = state.ownedMonsters.includes(m.id);
+        const isDiscovered = gc >= m.gradoRichiesto || isOwned;
+        const biome = guildData.biomi.find(b => b.id === m.bioma);
+
+        return `
+          <div class="monster-card ${isDiscovered ? '' : 'locked'}" onclick="openMonsterModal('${m.id}')">
+            <span class="monster-gc-tag">${m.gradoRichiesto === 0 ? 'GC 1' : 'GC ' + m.gradoRichiesto}</span>
+            ${isOwned ? `<span class="monster-heart">✅ Ospite</span>` : ''}
+            <div class="monster-img-box">
+              <img src="${m.immagine}" alt="${m.nome}" loading="lazy" />
+            </div>
+            <div class="monster-name">${isDiscovered ? m.nome : 'Esemplare Ignoto'}</div>
+            <div class="monster-sub">${biome ? biome.icona + ' ' + biome.nome : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProfile() {
+      const { current } = getCurrentGradeInfo();
+      const unlockedQuests = guildData.missioni.filter(m => m.gradoRichiesto <= current.livello).length;
+
+      document.getElementById('profileHunterName').textContent = state.hunterName;
+      document.getElementById('hunterNameInput').value = state.hunterName;
+      document.getElementById('profileRankLine').textContent = `GC ${current.livello} • ${current.titolo} (${current.rango})`;
+
+      document.getElementById('statCompleted').textContent = state.totalCompleted;
+      document.getElementById('statUnlockedQuests').textContent = `${unlockedQuests} / ${guildData.missioni.length}`;
+      document.getElementById('statMonsters').textContent = `${state.ownedMonsters.length} / ${guildData.mostri.length}`;
+
+      const histEl = document.getElementById('questHistoryList');
+      if (!state.history.length) {
+        histEl.innerHTML = `<p style="font-size:12.5px; color:#bfa582;">Nessuna taglia completata ancora. Scegli la tua prima missione in Bacheca!</p>`;
+      } else {
+        histEl.innerHTML = state.history.map(h => `
+          <div class="history-item">
+            <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--gold-bright);">
+              <span>✅ ${h.titolo}</span>
+              <span>${h.data}</span>
+            </div>
+            <div style="color:#cbb698; margin-top:2px;">${h.tag} • +${h.monete}${guildData.config.valutaSimbolo} • +${h.xp} ${guildData.config.xpSimbolo}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* =========================================================================
+       MODAL DETTAGLIO
+       ========================================================================= */
+    function openMonsterModal(monsterId) {
+      const m = guildData.mostri.find(x => x.id === monsterId);
+      if (!m) return;
+
+      const gc = getCurrentGradeInfo().current.livello;
+      const isOwned = state.ownedMonsters.includes(m.id);
+      const isUnlocked = gc >= m.gradoRichiesto || isOwned;
+      const canAfford = state.zenny >= m.costo;
+      const biome = guildData.biomi.find(b => b.id === m.bioma);
+      const zSym = guildData.config.valutaSimbolo;
+
+      document.getElementById('modalGcTag').textContent = m.gradoRichiesto === 0 ? 'Mascotte della Flotta' : `Richiede GC ${m.gradoRichiesto}`;
+      const img = document.getElementById('modalImg');
+      img.src = m.immagine;
+      img.className = 'modal-img' + (isUnlocked ? '' : ' silhouette');
+
+      document.getElementById('modalName').textContent = isUnlocked ? m.nome : 'Esemplare Non Ancora Avvistato';
+      document.getElementById('modalBiome').textContent = biome ? `${biome.icona} Habitat: ${biome.nome}` : '';
+      document.getElementById('modalDesc').textContent = isUnlocked
+        ? m.descrizione
+        : `Continua a completare taglie della Commissione fino a raggiungere il Grado Cacciatore GC ${m.gradoRichiesto} per scoprire questa specie!`;
+
+      document.getElementById('modalFood').innerHTML = isUnlocked
+        ? `🍎 Spuntino preferito: <strong>${m.cibo}</strong>`
+        : `🔒 Dati ecologici riservati`;
+
+      const actionArea = document.getElementById('modalActionArea');
+      if (isOwned) {
+        actionArea.innerHTML = `<button class="btn-complete" style="width:100%;" onclick="petMonster('${m.id}'); closeMonsterModal();">🍎 Offri ${m.cibo}</button>`;
+      } else if (isUnlocked) {
+        actionArea.innerHTML = `<button class="btn-adopt" style="padding:10px; font-size:13px;" ${canAfford ? '' : 'disabled'} onclick="adoptMonster('${m.id}')">✨ Accogli nella Riserva (${m.costo}${zSym})</button>`;
+      } else {
+        actionArea.innerHTML = '';
+      }
+
+      document.getElementById('monsterModal').classList.add('open');
+    }
+
+    function closeMonsterModal() {
+      document.getElementById('monsterModal').classList.remove('open');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'monsterModal') closeMonsterModal();
+    }
+
+    /* =========================================================================
+       NAVIGAZIONE, PROFILO & UTILITY
+       ========================================================================= */
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveHunterName() {
+      const val = document.getElementById('hunterNameInput').value.trim();
+      if (!val) return;
+      state.hunterName = val;
+      saveState();
+      renderProfile();
+      showToast(`🎖️ Tessera aggiornata: benvenuta, ${val}!`);
+    }
+
+    function resetAllProgress() {
+      if (!confirm('Vuoi davvero azzerare tutti gli Zenny, i Punti Ricerca e i mostri sbloccati?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
